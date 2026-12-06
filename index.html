@@ -82,6 +82,16 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
 .wl .t{margin-top:6px;font-size:14px;color:var(--tipt);background:var(--tip);border-radius:10px;padding:8px 10px}
 .hide{display:none}
 .back{background:none;border:0;color:var(--ac);padding:8px 0;font-size:15px;font-weight:600}
+
+.pl{width:100%;border-collapse:separate;border-spacing:0 6px}
+.pr{display:grid;grid-template-columns:92px 1fr 150px;gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
+.pr.done{background:#dcfce7;border-color:#86efac}.pr.prog{background:#fef9c3;border-color:#fde047}.pr.today{outline:3px solid var(--ac)}.pr.exam{background:#fee2e2;border-color:#fca5a5}
+.pr .d{font-weight:700;font-size:14px}.pr .d small{display:block;color:var(--mu);font-weight:500}
+.pr .t b{display:block;font-size:15px}.pr .t span{color:var(--mu);font-size:13px}
+.pr select{width:100%;min-height:42px;border-radius:10px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-size:15px;padding:0 8px}
+.pk{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pw{margin:14px 0 4px;font-weight:800;color:var(--ac)}
+@media(max-width:560px){.pr{grid-template-columns:70px 1fr}.pr select{grid-column:1/3}}
 </style>
 </head>
 <body>
@@ -91,6 +101,7 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
   <div class="hero"><h1>🎓 AÖF Deneme Simülasyonu</h1><p>Çıkmış dönem sonu ve yaz okulu sorularıyla gerçek sınav provası. Yanlış yaptığında doğru cevabı ve akılda kalıcı tüyoyu görürsün.</p></div>
   <div class="pull">
     <div class="stats"><div class="stat"><b id="sCourses">4</b><span>Ders</span></div><div class="stat"><b id="sQs">0</b><span>Soru</span></div><div class="stat"><b id="sDone">0</b><span>Çözülen deneme</span></div></div>
+    <button class="chip" id="planBtn" style="width:100%;min-height:54px;margin-bottom:12px">📅 Çalışma Planı (takip)</button>
     <div class="card" style="padding:14px"><input id="q" type="search" placeholder="🔍 Kelime ara (soru, şık, tüyo)…" autocomplete="off" style="width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx)"><div id="sres" style="margin-top:10px"></div></div>
     <div class="sec">Dersini seç</div>
     <div id="courses"></div>
@@ -122,6 +133,17 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
   <div class="dock hide" id="dock"><div class="in"><button class="primary" id="next">Sonraki soru</button></div></div>
 </section>
 
+<section id="plan" class="hide">
+  <div class="hero"><button class="back" id="plBack">← Derslere dön</button><h1>📅 Güz 2026 Çalışma Planı</h1><p>Ara sınav: 5-6 Aralık 2026 · Final: 16-17 Ocak 2027. Durumu seç, tamamlananlar yeşile döner; kayıt bu cihazda tutulur.</p></div>
+  <div class="pull card">
+    <div class="stats"><div class="stat"><b id="plDone">0</b><span>Tamamlanan</span></div><div class="stat"><b id="plLeft">0</b><span>Kalan görev</span></div><div class="stat"><b id="plDays">0</b><span>Finale gün</span></div></div>
+    <div class="bar" style="margin:12px 0 4px"><i id="plBar"></i></div><small id="plInfo" style="color:var(--mu)"></small>
+    <div class="pk" id="plF"></div>
+    <div id="plList"></div>
+    <small style="color:var(--mu)">Orijinal tablo: <a href="https://docs.google.com/spreadsheets/d/17XjN-82WOixwxbbNncTzCJAAC8VC0CF4rti3jPYXr4g/edit?gid=42138597#gid=42138597" target="_blank" rel="noopener">Google Sheets</a> (buradaki durum Sheets ile otomatik eşitlenmez).</small>
+  </div>
+</section>
+
 <section id="result" class="hide">
   <div class="hero" style="padding-bottom:40px"><h1>Deneme bitti</h1><p id="rInfo"></p></div>
   <div class="pull card">
@@ -144,7 +166,7 @@ const COURSES=[{"id": "p2", "name": "Programlama II", "note": "", "qs": [["Pytho
 
 const META={p2:["💻","#4f46e5"],vy:["🌳","#0d9488"],wa:["🌐","#ea580c"],ma:["📱","#9333ea"]};
 const $=id=>document.getElementById(id);
-const show=id=>{["home","setup","quiz","result"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)};
+const show=id=>{["home","setup","quiz","result","plan"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="ABCDE";
 let course=null,want=10,list=[],idx=0,right=0,wrong=[],locked=false,streak=0;
@@ -283,6 +305,45 @@ function search(){
   });
 }
 $("q").oninput=search;
+const PLAN=[["2026-12-07", "Pazartesi", "Veri Yapıları", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-08", "Salı", "Programlama II", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-09", "Çarşamba", "Web Arayüz Programlama", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-10", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-11", "Cuma", "Veri Yapıları", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-12", "Cumartesi", "Programlama II", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-12", "Cumartesi", "Web Arayüz Programlama", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-13", "Pazar", "Mobil Uygulama Geliştirme", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-13", "Pazar", "Tüm dersler", "Ünite 5", "Ünite 5 sorularını tekrar çöz, yanlışları deftere yaz", 45, 0], ["2026-12-14", "Pazartesi", "Veri Yapıları", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-15", "Salı", "Programlama II", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-16", "Çarşamba", "Web Arayüz Programlama", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-17", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-18", "Cuma", "Veri Yapıları", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-19", "Cumartesi", "Programlama II", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-19", "Cumartesi", "Web Arayüz Programlama", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-20", "Pazar", "Mobil Uygulama Geliştirme", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-20", "Pazar", "Tüm dersler", "Ünite 6-7", "Ünite 6-7 sorularını tekrar çöz, yanlışları deftere yaz", 45, 0], ["2026-12-21", "Pazartesi", "Veri Yapıları", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-22", "Salı", "Programlama II", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-23", "Çarşamba", "Web Arayüz Programlama", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-24", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-25", "Cuma", "Tüm dersler", "Ünite 5-8", "Zayıf ünitelere dön", 60, 0], ["2026-12-26", "Cumartesi", "Tüm dersler", "Ünite 5-8", "Yanlış defterini oku + ek soru", 90, 0], ["2026-12-27", "Pazar", "Tüm dersler", "—", "Dinlenme / esnek gün", 0, 0], ["2026-12-28", "Pazartesi", "Veri Yapıları", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2026-12-29", "Salı", "Programlama II", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2026-12-30", "Çarşamba", "Web Arayüz Programlama", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2026-12-31", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2027-01-01", "Cuma", "Tüm dersler", "—", "Dinlenme / esnek gün", 0, 0], ["2027-01-02", "Cumartesi", "Tüm dersler", "Ünite 1-8", "Zayıf ünitelere dön", 90, 0], ["2027-01-03", "Pazar", "Tüm dersler", "Ünite 1-8", "Zayıf ünitelere dön", 90, 0], ["2027-01-04", "Pazartesi", "Veri Yapıları", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-05", "Salı", "Programlama II", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-06", "Çarşamba", "Web Arayüz Programlama", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-07", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-08", "Cuma", "Tüm dersler", "Ünite 1-8", "Yanlış defterini oku", 45, 0], ["2027-01-09", "Cumartesi", "Tüm dersler", "Ünite 1-8", "4 dersin genel denemesi + analiz", 120, 0], ["2027-01-10", "Pazar", "Tüm dersler", "Ünite 1-8", "Zayıf ünitelere dön", 90, 0], ["2027-01-11", "Pazartesi", "Veri Yapıları", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-12", "Salı", "Programlama II", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-13", "Çarşamba", "Web Arayüz Programlama", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-14", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-15", "Cuma", "Tüm dersler", "Ünite 1-8", "Hafif tekrar: sadece yanlış defteri, erken uyu", 30, 0], ["2027-01-16", "Cumartesi", "Tüm dersler", "—", "FİNAL SINAVI", 0, 1], ["2027-01-17", "Pazar", "Tüm dersler", "—", "FİNAL SINAVI", 0, 1]];
+const ST=["Yapılmadı","Devam ediyor","Tamamlandı"];
+let pstore={},pf="all";try{pstore=JSON.parse(localStorage.getItem("aofPlan")||"{}")}catch(e){}
+const psave=()=>{try{localStorage.setItem("aofPlan",JSON.stringify(pstore))}catch(e){}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pkey=(r,i)=>i+"|"+r[0]+"|"+r[2]+"|"+r[3];
+function planDraw(){
+  const today=iso(new Date()),L=$("plList");L.innerHTML="";
+  const tasks=PLAN.map((r,i)=>[r,i]).filter(x=>!x[0][6]);
+  const done=tasks.filter(x=>pstore[pkey(x[0],x[1])]==="Tamamlandı").length;
+  $("plDone").textContent=done;$("plLeft").textContent=tasks.length-done;
+  const fin=new Date("2027-01-16T00:00:00"),n0=new Date();n0.setHours(0,0,0,0);
+  $("plDays").textContent=Math.max(0,Math.round((fin-n0)/864e5));
+  $("plBar").style.width=Math.round(done/tasks.length*100)+"%";
+  const late=tasks.filter(x=>x[0][0]<today&&pstore[pkey(x[0],x[1])]!=="Tamamlandı").length;
+  $("plInfo").textContent="%"+Math.round(done/tasks.length*100)+" tamamlandı"+(late?" · ⚠️ "+late+" geciken görev":"");
+  const F=$("plF");F.innerHTML="";
+  [["all","Hepsi"],["todo","Bekleyenler"],["late","Gecikenler"],["today","Bugün ve sonrası"]].concat(["Veri Yapıları","Programlama II","Web Arayüz Programlama","Mobil Uygulama Geliştirme"].map(x=>[x,x])).forEach(f=>{
+    const b=document.createElement("button");b.className="chip"+(pf===f[0]?" on":"");b.textContent=f[1];b.onclick=()=>{pf=f[0];planDraw()};F.append(b)});
+  let wk="";
+  PLAN.forEach((r,i)=>{
+    const s=r[6]?"":(pstore[pkey(r,i)]||ST[0]);
+    if(pf==="todo"&&(s==="Tamamlandı"||r[6]))return;
+    if(pf==="late"&&!(r[0]<today&&!r[6]&&s!=="Tamamlandı"))return;
+    if(pf==="today"&&r[0]<today)return;
+    if(!["all","todo","late","today"].includes(pf)&&r[2]!==pf&&r[2]!=="Tüm dersler")return;
+    const d=new Date(r[0]+"T00:00:00"),w=new Date(d);w.setDate(d.getDate()-((d.getDay()+6)%7));
+    const wl=iso(w);if(wl!==wk){wk=wl;const h=document.createElement("div");h.className="pw";h.textContent=w.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" haftası";L.append(h)}
+    const row=document.createElement("div");row.className="pr"+(r[6]?" exam":s==="Tamamlandı"?" done":s==="Devam ediyor"?" prog":"")+(r[0]===today?" today":"");
+    const dv=document.createElement("div");dv.className="d";dv.innerHTML="<span></span><small></small>";dv.firstChild.textContent=d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"});dv.lastChild.textContent=r[1]+(r[0]===today?" · BUGÜN":"");
+    const tv=document.createElement("div");tv.className="t";const tb=document.createElement("b");tb.textContent=r[2]+" · "+r[3];const ts=document.createElement("span");ts.textContent=r[4]+(r[5]?" · "+r[5]+" dk":"");tv.append(tb,ts);
+    row.append(dv,tv);
+    if(!r[6]){const se=document.createElement("select");ST.forEach(o=>{const op=document.createElement("option");op.textContent=o;op.selected=o===s;se.append(op)});
+      se.onchange=()=>{pstore[pkey(r,i)]=se.value;psave();planDraw()};row.append(se)}
+    L.append(row);
+  });
+}
+$("planBtn").onclick=()=>{show("plan");planDraw()};
+$("plBack").onclick=()=>home();
 home();
 </script>
 </body>
