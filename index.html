@@ -7,10 +7,10 @@
 <title>AÖF Deneme Simülasyonu</title>
 <style>
 :root{--bg:#f4f5fb;--card:#fff;--tx:#161a2b;--mu:#667085;--ln:#e4e7f2;--ac:#4f46e5;--ac2:#7c3aed;--soft:#eef0ff;
---ok:#0f9d62;--okb:#e6f7ef;--no:#d92d20;--nob:#fdecea;--tip:#fff8e1;--tipl:#f5b301;--tipt:#5c4400;
+--ok:#0f9d62;--okb:#e6f7ef;--no:#d92d20;--nob:#fdecea;--tip:#fff8e1;--tipl:#f5b301;--tipt:#5c4400;--mn:#f1edff;--mnl:#7c3aed;--mnt:#3b0764;--sb:#fff6d6;--st:#8a5a00;--tipk:#b45309;
 --code:#0f1720;--codet:#e6edf3;--sh:0 1px 2px rgba(16,24,40,.05),0 8px 24px rgba(16,24,40,.06)}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1118;--card:#171b26;--tx:#eceff6;--mu:#98a2b3;--ln:#272d3d;--ac:#8b93ff;--ac2:#b197fc;--soft:#1f2440;
---ok:#4ade9b;--okb:#0f2f22;--no:#ff8a80;--nob:#381a18;--tip:#2e2808;--tipl:#f5c542;--tipt:#ffe9a3;--code:#0a0d12;--sh:0 8px 24px rgba(0,0,0,.35)}}
+--ok:#4ade9b;--okb:#0f2f22;--no:#ff8a80;--nob:#381a18;--tip:#2e2808;--tipl:#f5c542;--tipt:#ffe9a3;--mn:#241b3d;--mnl:#a78bfa;--mnt:#e4dbff;--sb:#2e2808;--st:#ffd77a;--tipk:#f5c542;--code:#0a0d12;--sh:0 8px 24px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -70,7 +70,7 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
 .verdict div{font-weight:500;margin-top:4px;color:var(--tx);white-space:pre-line}
 .tip{background:var(--tip);border-left:5px solid var(--tipl);color:var(--tipt);border-radius:12px;padding:12px 14px;font-weight:500}
 .tip b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
-.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 35%);z-index:5}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 22px);z-index:5}
 .dock .in{max-width:760px;margin:0 auto}
 .ring{display:block;margin:4px auto 8px}
 .big{font-size:20px;font-weight:700;text-align:center}
@@ -94,22 +94,24 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
 @media(max-width:560px){.pr{grid-template-columns:70px 1fr}.pr select{grid-column:1/3}}
 
 .dock .in{max-width:728px}.dock .in.two{display:flex;gap:10px}.dock .in.two button{flex:1 1 0;width:auto;min-width:0;min-height:52px;border-radius:16px;font-weight:700;font-size:16px}
-.dock .sec{background:var(--card);border:2px solid var(--ln);color:var(--tx)}.dock .sec:disabled{opacity:.45}
+.dock .navb{background:var(--card);border:2px solid var(--ln);color:var(--tx);box-shadow:0 4px 14px rgba(15,23,42,.06)}.dock .navb:disabled{opacity:.5;color:var(--mu)}.dock .in.two button{min-height:54px;padding:12px 16px;margin:0;font-size:16px;letter-spacing:0;text-transform:none}
 .rev{width:100%;margin:2px 0 10px;min-height:50px;border-radius:14px;border:2px dashed var(--ac);background:var(--soft);color:var(--ac);font-weight:700;font-size:15px}
 .row2{display:flex;gap:10px;margin:14px 0 90px}.row2 .ghost{flex:1}
-.verdict.seen{background:#fef9c3;color:#854d0e}
+.verdict.seen{background:var(--sb);color:var(--st)}
 .tip{white-space:pre-line}
 #fb{scroll-margin-bottom:110px}.fb{scroll-margin-bottom:110px}
-.mnem{background:#ede9fe;border-left:5px solid #7c3aed;color:#3b0764;border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:600;white-space:pre-line}
+.mnem{background:var(--mn);border-left:5px solid var(--mnl);color:var(--mnt);border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:600;white-space:pre-line}
 .mnem b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
 .qnb{background:none;border:0;padding:6px 0;font-size:16px;color:var(--tx)}
 .qgrid{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.qgrid.hide{display:none}
 .qn{width:40px;height:40px;border-radius:10px;border:2px solid var(--ln);background:var(--card);font-weight:700;color:var(--mu)}
-.qn.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.qn.no{background:var(--nob);border-color:var(--no);color:var(--no)}.qn.seen{background:#fef9c3;border-color:#eab308;color:#854d0e}.qn.cur{outline:3px solid var(--ac)}
+.qn.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.qn.no{background:var(--nob);border-color:var(--no);color:var(--no)}.qn.seen{background:var(--sb);border-color:var(--st);color:var(--st)}.qn.cur{outline:3px solid var(--ac)}
 .wl pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;overflow:auto;font-size:13px;margin:8px 0}
 .resume{width:100%;text-align:left;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0;border-radius:18px;padding:16px;margin-bottom:12px;font-weight:700;font-size:16px}
 .resume small{display:block;font-weight:500;opacity:.9;margin-top:4px}
-#syncBox input,#syncBox textarea{box-sizing:border-box}</style>
+#syncBox input,#syncBox textarea{box-sizing:border-box}.fbx{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card);margin-top:8px}.fbx .verdict{border-radius:0;margin:0;padding:12px 16px;font-size:16px}.fbx .verdict div{margin-top:4px;font-weight:500;font-size:15px}.fbx .verdict div b{font-weight:700}.fbx .tip{border:0;border-radius:0;background:transparent;color:var(--tx);padding:14px 16px 4px;line-height:1.55}.fbx .tip b{color:var(--tipk);margin-bottom:4px}.fbx .mnem{margin:10px 12px 12px;border-left-width:4px;line-height:1.5}
+.qleg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mu);margin-top:4px}.qleg span{display:inline-flex;align-items:center;gap:5px}.qleg i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ln);background:var(--card)}.qleg i.ok{background:var(--okb);border-color:var(--ok)}.qleg i.no{background:var(--nob);border-color:var(--no)}.qleg i.seen{background:var(--sb);border-color:var(--st)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -173,7 +175,7 @@ function doPost(e){
     <div id="fb"></div>
   </div>
   <div class="row2"><button class="ghost" id="pause">⏸ Kaydet ve çık</button><button class="ghost" id="quit">Testi bitir</button></div>
-  <div class="dock" id="dock"><div class="in two"><button class="sec" id="prev">← Önceki</button><button class="primary" id="next">Sonraki →</button></div></div>
+  <div class="dock" id="dock"><div class="in two"><button class="navb" id="prev">← Önceki</button><button class="primary" id="next">Sonraki →</button></div></div>
 </section>
 
 <section id="plan" class="hide">
@@ -332,9 +334,9 @@ function paint(){
   const fb=$("fb");fb.innerHTML="";if(st==="blank")return;
   const f=document.createElement("div");f.className="fb";
   const v=document.createElement("div");v.className="verdict "+(st==="ok"?"ok":st==="no"?"no":"seen");
-  v.textContent=st==="ok"?"Doğru! 🎉":st==="no"?"Yanlış":"Cevap gösterildi";
-  if(st!=="ok"){const d=document.createElement("div");d.textContent="Doğru cevap: "+q[2];v.append(d)}
-  f.append(v,tipBox(q[4]));fb.append(f);
+  v.textContent=st==="ok"?"✓ Doğru! 🎉":st==="no"?"✗ Yanlış":"👁 Cevap gösterildi";
+  if(st!=="ok"){const d=document.createElement("div");const bb=document.createElement("b");bb.textContent=q[2];d.append("Doğru cevap: ",bb);v.append(d)}
+  f.className="fb fbx";f.append(v,tipBox(q[4]));fb.append(f);
   setTimeout(()=>f.scrollIntoView({block:"end",behavior:"smooth"}),50);
 }
 function tipBox(txt){
@@ -361,6 +363,7 @@ $("pause").onclick=()=>{persist();resetTheme();home()};
 $("qnum").onclick=()=>{
   const g=$("qgrid");if(!g.classList.contains("hide")){g.classList.add("hide");return}
   g.innerHTML="";S.ids.forEach((id,i)=>{const b=document.createElement("button");b.className="qn "+stat(id)+(i===S.i?" cur":"");b.textContent=i+1;b.onclick=()=>{S.i=i;ask()};g.append(b)});
+  const lg=document.createElement("div");lg.className="qleg";lg.innerHTML='<span><i class="ok"></i>Doğru</span><span><i class="no"></i>Yanlış</span><span><i class="seen"></i>Cevabı görüldü</span><span><i></i>Boş</span>';g.append(lg);
   g.classList.remove("hide");
 };
 document.addEventListener("keydown",e=>{
