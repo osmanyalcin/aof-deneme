@@ -111,6 +111,27 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
 .resume small{display:block;font-weight:500;opacity:.9;margin-top:4px}
 #syncBox input,#syncBox textarea{box-sizing:border-box}.fbx{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card);margin-top:8px}.fbx .verdict{border-radius:0;margin:0;padding:12px 16px;font-size:16px}.fbx .verdict div{margin-top:4px;font-weight:500;font-size:15px}.fbx .verdict div b{font-weight:700}.fbx .tip{border:0;border-radius:0;background:transparent;color:var(--tx);padding:14px 16px 4px;line-height:1.55}.fbx .tip b{color:var(--tipk);margin-bottom:4px}.fbx .mnem{margin:10px 12px 12px;border-left-width:4px;line-height:1.5}
 .qleg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mu);margin-top:4px}.qleg span{display:inline-flex;align-items:center;gap:5px}.qleg i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ln);background:var(--card)}.qleg i.ok{background:var(--okb);border-color:var(--ok)}.qleg i.no{background:var(--nob);border-color:var(--no)}.qleg i.seen{background:var(--sb);border-color:var(--st)}
+.vtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.vtabs .chip{white-space:nowrap;min-height:42px;padding:8px 14px;font-size:14px}
+.vdms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.vdm{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--mu);font-weight:600}.vdm.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.vin{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.vrow{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
+.vrow label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--mu);flex:1 1 180px}.vrow label.sm{flex:0 1 110px}
+.vrow input,.vrow select{font:inherit;font-size:15px;color:var(--tx);background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;padding:8px 10px;min-height:42px;width:100%;box-sizing:border-box}
+.vgo{border:0;background:var(--soft);color:var(--ac);font-weight:700;border-radius:10px;padding:0 16px;min-height:42px}
+.vpre{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}.vpre button{border:1.5px solid var(--ln);background:var(--card);border-radius:10px;padding:7px 12px;font-size:14px;font-weight:600;min-height:40px}.vpre button.on{border-color:var(--ac);color:var(--ac);background:var(--soft)}
+.vstage{background:var(--bg);border:1px solid var(--ln);border-radius:16px;padding:8px;overflow-x:auto}.vsvg{display:block;width:100%;height:auto;min-width:300px}
+.vc{fill:var(--card);stroke:var(--ln);stroke-width:2;transition:all .3s}.vt{fill:var(--tx);font:700 17px Inter,system-ui,sans-serif;text-anchor:middle}
+.vc.cur{fill:#fff3c4;stroke:#e5a50a}.vc.ok{fill:var(--okb);stroke:var(--ok)}.vc.new{fill:var(--mn);stroke:var(--mnl)}.vc.no{fill:var(--nob);stroke:var(--no)}.vc.q{fill:var(--soft);stroke:var(--ac);stroke-dasharray:4 3}.vc.dim{opacity:.35}.vt.dim{opacity:.35}
+.vt.cur{fill:#7a4b00}
+@media(prefers-color-scheme:dark){.vc.cur{fill:#3a2e07;stroke:#f5c542}.vt.cur{fill:#ffe08a}}
+.vi{fill:var(--mu);font:12px Inter,system-ui,sans-serif;text-anchor:middle}.vp{fill:var(--ac);font:700 13px Inter,system-ui,sans-serif;text-anchor:middle}.vpa{stroke:var(--ac);stroke-width:2}
+.ve{stroke:var(--mu);stroke-width:2.2}.ve.new{stroke:var(--mnl);stroke-width:2.6}.ve.cur{stroke:#e5a50a}.vmk{fill:var(--mu)}.vmk.new{fill:var(--mnl)}.vmk.cur{fill:#e5a50a}.vmk.ok{fill:var(--ok)}
+.vdiv{stroke:var(--ln);stroke-width:2}.vdot{fill:var(--mu)}.vnul{fill:var(--mu);font:700 18px Inter,system-ui,sans-serif}
+.vout{margin-top:10px;font-size:14px;background:var(--soft);border-radius:12px;padding:8px 12px;line-height:1.6;word-break:break-word}
+.vtxt{margin:12px 2px 10px;font-size:16px;line-height:1.55;min-height:50px}
+.vctl{display:flex;gap:8px}.vctl button{flex:1 1 0;min-width:0;min-height:50px;border-radius:14px;font-weight:700;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-size:15px}.vctl button:disabled{opacity:.45}.vctl .primary{border:0;color:#fff;flex:1.4 1 0;font-size:15px;padding:0;margin:0;width:auto}.vctl #vzR{flex:0 0 54px}
+.vbar{height:6px;background:var(--ln);border-radius:9px;margin:12px 0 4px;overflow:hidden}.vbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+#vzC{color:var(--mu);font-size:12px}#vzM{margin:14px 0 12px}
+.vtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;overflow:visible}@media(max-width:560px){.vtabs{grid-template-columns:1fr 1fr}}.vtab{border:2px solid var(--ln);background:var(--card);border-radius:14px;padding:8px 10px;text-align:left;display:flex;flex-direction:column;gap:1px;min-height:54px}.vtab b{font-size:15px}.vtab small{font-size:12.5px;color:var(--mu);line-height:1.25}.vtab.on{border-color:var(--ac);background:var(--soft)}.vtab.on b{color:var(--ac)}.vctl .primary{background:linear-gradient(135deg,var(--ac),var(--ac2))}
 </style>
 </head>
 <body>
@@ -122,6 +143,7 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
     <div class="stats"><div class="stat"><b id="sCourses">4</b><span>Ders</span></div><div class="stat"><b id="sQs">0</b><span>Soru</span></div><div class="stat"><b id="sDone">0</b><span>Çözülen deneme</span></div></div>
     <div id="resumeBox"></div>
     <button class="chip" id="planBtn" style="width:100%;min-height:54px;margin-bottom:12px">📅 Çalışma Planı (takip)</button>
+    <button class="chip" id="vizBtn" style="width:100%;min-height:54px;margin-bottom:12px">🎬 Veri Yapıları Görsel Anlatım</button>
     <div class="card" style="padding:14px"><input id="q" type="search" placeholder="🔍 Kelime ara (soru, şık, tüyo)…" autocomplete="off" style="width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx)"><div id="sres" style="margin-top:10px"></div></div>
     <div class="sec">Dersini seç</div>
     <div id="courses"></div>
@@ -178,6 +200,21 @@ function doPost(e){
   <div class="dock" id="dock"><div class="in two"><button class="navb" id="prev">← Önceki</button><button class="primary" id="next">Sonraki →</button></div></div>
 </section>
 
+<section id="viz" class="hide">
+  <div class="hero"><button class="back" id="vzBack">← Derslere dön</button><h1>🎬 Veri Yapıları Görsel Anlatım</h1><p>Algoritmaları adım adım izle. İleri/Geri ile kendi hızında ilerle, değerleri değiştirip tekrar dene.</p></div>
+  <div class="pull card">
+    <div class="vtabs" id="vzU"></div>
+    <div class="vdms" id="vzD"></div>
+    <div class="vin" id="vzIn"></div>
+    <div class="vstage" id="vzS"></div>
+    <div class="vout" id="vzO"></div>
+    <div class="vtxt" id="vzT"></div>
+    <div class="vctl"><button id="vzR" title="Baştan">⏮</button><button id="vzP">◀ Geri</button><button id="vzPl" class="primary">▶ Oynat</button><button id="vzN">İleri ▶</button></div>
+    <div class="vbar"><i id="vzB"></i></div><small id="vzC"></small>
+    <div class="mnem" id="vzM"></div>
+    <button class="chip" id="vzQ" style="width:100%"></button>
+  </div>
+</section>
 <section id="plan" class="hide">
   <div class="hero"><button class="back" id="plBack">← Derslere dön</button><h1>📅 Güz 2026 Çalışma Planı</h1><p>Ara sınav: 5-6 Aralık 2026 · Final: 16-17 Ocak 2027. Durumu seç, tamamlananlar yeşile döner; kayıt bu cihazda tutulur.</p></div>
   <div class="pull card">
@@ -211,7 +248,7 @@ const COURSES=[{"id": "p2", "name": "Programlama II", "note": "", "qs": [["Pytho
 
 const META={p2:["💻","#4f46e5"],vy:["🌳","#0d9488"],wa:["🌐","#ea580c"],ma:["📱","#9333ea"]};
 const $=id=>document.getElementById(id);
-const show=id=>{["home","setup","quiz","result","plan"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)};
+const show=id=>{["home","setup","quiz","result","plan","viz"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const L="ABCDE";
 let course=null,want=10,list=[],idx=0,right=0,wrong=[],locked=false,streak=0;
@@ -488,6 +525,235 @@ $("exBtn").onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(
 $("imBtn").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($("exTxt").value.trim()))));if(!d||typeof d.aof!=="object")throw 0;applyDoc(d);touch();smsg("Kayıt yüklendi ✓");home()}catch(e){smsg("Kod geçersiz",1)}};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPull()});
 fillSync();syncPull();
+/* ===== Veri Yapıları görsel anlatım ===== */
+(function(){
+const UN=[
+ {u:5,t:"Ü5 · Arama & Sıralama",d:["lin","bin","bub","sel"]},
+ {u:6,t:"Ü6 · Bağlantılı Liste",d:["ll","lt"]},
+ {u:7,t:"Ü7 · Ağaçlar",d:["bst","trv"]},
+ {u:8,t:"Ü8 · Graflar",d:["gr","bfs"]}];
+const DM={
+ lin:{n:"Doğrusal arama",in:"arr",def:"23, 8, 42, 15, 4, 16, 37",t:15,
+  mn:"Doğrusal arama = baştan sona tek tek bakmak.\n🧠 Sıralı dizi İSTEMEZ · En kötü durum O(n) · Yinelemeli (döngü) ya da özyinelemeli yazılabilir."},
+ bin:{n:"İkili arama",in:"arr",def:"4, 8, 15, 16, 23, 37, 42, 50, 61",t:37,
+  mn:"İkili arama = ortaya bak, yarısını at.\n🧠 Dizi SIRALI olmalı · Her adımda aralık ikiye bölünür → O(log n) · İkili/üçlü arama \"aralıklı arama\" ailesidir; hepsi sıralı dizi ister."},
+ bub:{n:"Baloncuk sıralama",in:"arr",def:"5, 1, 4, 2, 8",
+  mn:"Baloncuk = komşular karşılaştırılır, büyük olan sağa geçer.\n🧠 Her turun sonunda en büyük eleman sona \"yüzer\" · Karşılaştırma sayısı n(n−1)/2 → O(n²)."},
+ sel:{n:"Seçerek sıralama",in:"arr",def:"29, 10, 14, 37, 13",
+  mn:"Seçerek sıralama = en küçüğü bul, başa koy.\n🧠 Sıra: en küçüğü bul → ilk elemanla yer değiştir → kalan alt diziyle tekrarla → liste bitene kadar devam et. O(n²)."},
+ ll:{n:"Tek bağlantılı liste: ekle / sil",in:"ll",def:"10, 20, 30",
+  mn:"Düğüm = Veri + Sonraki (iki alan). Liste Head (baş) düğümden başlar, son düğümün Sonraki'si boştur (∅).\n🧠 Araya ekleme: ÖNCE yeni.Sonraki = önceki.Sonraki, SONRA önceki.Sonraki = yeni. Atlama yok: bir düğüme ancak öncekilerden geçerek ulaşılır."},
+ lt:{n:"Liste türleri",in:"none",
+  mn:"Tek bağlantılı: yalnız ileri. Çift bağlantılı: ileri + geri (iki link → daha fazla bellek, ama geriye gidilebilir). Dairesel: son düğüm ilk düğümü gösterir, listenin sonu yoktur.\n🧠 Hiçbir bağlantılı listede ögelere RASTGELE (indeksle) erişim yoktur."},
+ bst:{n:"İkili arama ağacına ekleme",in:"tree",def:"50, 30, 70, 20, 40, 60, 80",
+  mn:"Küçük sola, büyük sağa. Her yeni değer kökten başlayarak karşılaştırılır.\n🧠 Sürekli artan değerler (5, 10, 15, 20, 25) eklenirse hep sağa gider → SAĞA ÇARPIK ağaç (liste gibi davranır)."},
+ trv:{n:"Ağaç gezinme (İç / Önce / Sonra Kök)",in:"trv",def:"50, 30, 70, 20, 40, 60, 80",
+  mn:"İsim, KÖKÜN yerini söyler: Önce Kök = Kök-Sol-Sağ · İç Kök = Sol-Kök-Sağ · Sonra Kök = Sol-Sağ-Kök.\n🧠 İkili arama ağacında İÇ KÖK gezinme değerleri KÜÇÜKTEN BÜYÜĞE sıralı verir."},
+ gr:{n:"Graf ve kenar kümesi",in:"gr",
+  mn:"Graf G = (V, E): V düğümler, E kenarlar. Yönsüz kenar {a, b} çift yönlüdür; yönlü kenar (a, b) yalnızca a'dan b'ye gider.\n🧠 Derece = düğüme bağlı kenar sayısı. Yönlü grafta giren ve çıkan derece ayrı sayılır."},
+ bfs:{n:"Graf gezinme (BFS / DFS)",in:"bfs",
+  mn:"BFS (genişlik öncelikli) KUYRUK kullanır: önce tüm komşular, sonra onların komşuları (katman katman).\n🧠 DFS (derinlik öncelikli) YIĞIN kullanır: bir yoldan gidebildiği kadar derine iner, sonra geri döner."}
+};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const nums=s=>(String(s).match(/-?\d+/g)||[]).map(Number).slice(0,12);
+let curU=5,curD="lin",F=[],fi=0,tm=null,opt={};
+const SW=()=>Math.max(300,(($("vzS")&&$("vzS").clientWidth)||640)-18);
+
+/* ---------- çizim ---------- */
+function arrSvg(f){
+  const W=SW(),n=f.a.length,cw=Math.min(64,(W-16)/Math.max(n,1)),x0=(W-cw*n)/2;let s="";
+  f.a.forEach((v,i)=>{const x=x0+i*cw,c=(f.st&&f.st[i])||"";
+    s+=`<rect class="vc ${c}" x="${x+3}" y="58" width="${cw-6}" height="52" rx="10"/><text class="vt ${c}" x="${x+cw/2}" y="90">${esc(v)}</text><text class="vi" x="${x+cw/2}" y="132">${i}</text>`;
+    if(f.p&&f.p[i])s+=`<text class="vp" x="${x+cw/2}" y="42">${esc(f.p[i])}</text><path class="vpa" d="M${x+cw/2} 47 l0 8"/>`});
+  return `<svg viewBox="0 0 ${W} 150" class="vsvg">${s}</svg>`}
+function netSvg(f){
+  const W=f.w||640,H=f.h||220,N={};f.nodes.forEach(n=>N[n.id]=n);let s="",e="";
+  const bx=n=>n.shape==="box";
+  (f.edges||[]).forEach(g=>{const a=N[g.a],b=N[g.b];if(!a||!b)return;const c=g.c||"";const mk=g.dir===false?"":` marker-end="url(#vm${c||"n"})"`;
+    if(g.loop){const sx=a.x+35,sy=a.y,fx=b.x-35,fy=b.y;e+=`<path class="ve ${c}" d="M${sx} ${sy} C${sx+50} ${sy+90}, ${fx-60} ${fy+90}, ${fx-2} ${fy+6}" fill="none"${mk}/>`;return}
+    let x1,y1,x2,y2;
+    if(bx(a)){const o=g.off||0;
+      if(g.back){x1=a.x-35;y1=a.y+o;x2=b.x+35;y2=b.y+o}
+      else{x1=a.x+35;y1=a.y+o;if(b.x-35>=x1-4){x2=b.x-35;y2=b.y+o}else if(b.y>a.y){x2=b.x;y2=b.y-21}else{x2=b.x;y2=b.y+21}
+        if(b.y>a.y&&b.x<=a.x+60){x2=b.x-20;y2=b.y-21}}}
+    else{const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,ra=a.r||23,rb=b.r||23;x1=a.x+dx/L*ra;y1=a.y+dy/L*ra;x2=b.x-dx/L*(rb+(g.dir===false?0:3));y2=b.y-dy/L*(rb+(g.dir===false?0:3))}
+    e+=`<line class="ve ${c}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"${mk}/>`});
+  f.nodes.forEach(n=>{const c=n.c||"";
+    if(bx(n)){s+=`<rect class="vc ${c}" x="${n.x-35}" y="${n.y-21}" width="70" height="42" rx="9"/><line class="vdiv" x1="${n.x+13}" y1="${n.y-21}" x2="${n.x+13}" y2="${n.y+21}"/><text class="vt ${c}" font-size="21" x="${n.x-11}" y="${n.y+7}">${esc(n.v)}</text><circle class="vdot" cx="${n.x+24}" cy="${n.y}" r="4"/>`;
+      if(n.nul)s+=`<text class="vnul" x="${n.x+52}" y="${n.y+8}">∅</text>`}
+    else{const rr=n.r||23;s+=`<circle class="vc ${c}" cx="${n.x}" cy="${n.y}" r="${rr}"/><text class="vt ${c}" font-size="${Math.max(12,Math.round(rr*.72))}" x="${n.x}" y="${n.y+Math.round(rr*.26)}">${esc(n.v)}</text>`}
+    if(n.lab)s+=`<text class="vp" font-size="${bx(n)?17:13}" x="${n.x-(bx(n)?11:0)}" y="${bx(n)&&n.y>100?n.y+40:n.y-(bx(n)?30:(n.r||23)+9)}">${esc(n.lab)}</text>`;
+    if(n.sub)s+=`<text class="vi" x="${n.x}" y="${n.y+(bx(n)?38:(n.r||23)+18)}">${esc(n.sub)}</text>`});
+  const mk=["n","cur","ok","new","dim"].map(k=>`<marker id="vm${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="vmk ${k}" d="M0 0L10 5L0 10z"/></marker>`).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" class="vsvg"><defs>${mk}</defs>${e}${s}</svg>`}
+
+/* ---------- Ü5 ---------- */
+function gLin(a,t){const R=[];const st=()=>({}),fr=(o,x)=>R.push(Object.assign({k:"arr",a},o,{x}));
+  fr({st:{}},`Aranan değer <b>${t}</b>. Doğrusal arama dizinin <b>başından</b> başlar ve her elemana sırayla bakar.`);
+  for(let i=0;i<a.length;i++){const s={};for(let j=0;j<i;j++)s[j]="dim";
+    if(a[i]===t){s[i]="ok";fr({st:s,p:{[i]:"i"}},`a[${i}] = ${a[i]} → <b>eşit!</b> Bulundu. Toplam <b>${i+1}</b> karşılaştırma yapıldı.`);return R}
+    s[i]="cur";fr({st:s,p:{[i]:"i"}},`a[${i}] = ${a[i]}, aranan ${t} değil → bir sonraki elemana geç.`)}
+  const s={};a.forEach((_,j)=>s[j]="dim");fr({st:s},`Dizinin sonuna gelindi, <b>${t} yok</b>. ${a.length} elemanın hepsine bakıldı: en kötü durum <b>O(n)</b>.`);return R}
+function gBin(a0,t){const R=[];const a=a0.slice().sort((x,y)=>x-y);const srt=a0.join()===a.join();
+  const fr=(st,p,x)=>R.push({k:"arr",a,st,p,x});
+  fr({},{},`${srt?"Dizi sıralı.":"İkili arama <b>sıralı dizi ister</b>; dizi küçükten büyüğe sıralandı."} Aranan: <b>${t}</b>. Başta alt sınır L=0, üst sınır H=${a.length-1}.`);
+  let L=0,H=a.length-1,k=0;
+  while(L<=H){k++;const M=Math.floor((L+H)/2),st={};a.forEach((_,i)=>{if(i<L||i>H)st[i]="dim"});st[M]="cur";
+    const p={},ad=(i,l)=>p[i]=(p[i]?p[i]+" ":"")+l;ad(L,"L");ad(M,"M");ad(H,"H");
+    if(a[M]===t){st[M]="ok";fr(st,p,`Orta: M=⌊(${L}+${H})/2⌋=${M}, a[M]=${a[M]} → <b>bulundu!</b> Sadece <b>${k}</b> karşılaştırma (doğrusal aramada ${a.indexOf(t)+1} olurdu).`);return R}
+    if(t<a[M]){fr(st,p,`Orta: M=${M}, a[M]=${a[M]}. ${t} &lt; ${a[M]} → aranan <b>sol yarıda</b>. Sağ yarıyı at: H = M−1 = ${M-1}.`);H=M-1}
+    else{fr(st,p,`Orta: M=${M}, a[M]=${a[M]}. ${t} &gt; ${a[M]} → aranan <b>sağ yarıda</b>. Sol yarıyı at: L = M+1 = ${M+1}.`);L=M+1}}
+  const st={};a.forEach((_,i)=>st[i]="dim");fr(st,{},`L &gt; H oldu: aralık boşaldı, <b>${t} dizide yok</b>. ${k} adımda karar verildi → O(log n).`);return R}
+function gBub(a0){const a=a0.slice(),R=[],n=a.length;let cmp=0,sw=0;const done=new Set();
+  const fr=(st,x)=>{const s=Object.assign({},st);done.forEach(i=>{if(!s[i])s[i]="ok"});R.push({k:"arr",a:a.slice(),st:s,x})};
+  fr({},`Baloncuk sıralama: yan yana iki eleman karşılaştırılır, soldaki büyükse <b>yer değiştirir</b>.`);
+  for(let p=0;p<n-1;p++){let any=false;
+    for(let j=0;j<n-1-p;j++){cmp++;
+      if(a[j]>a[j+1]){fr({[j]:"cur",[j+1]:"cur"},`${p+1}. tur: ${a[j]} &gt; ${a[j+1]} → yer değiştir.`);[a[j],a[j+1]]=[a[j+1],a[j]];sw++;any=true;fr({[j]:"new",[j+1]:"new"},`Yer değiştirdi: ${a[j]}, ${a[j+1]}.`)}
+      else fr({[j]:"cur",[j+1]:"cur"},`${p+1}. tur: ${a[j]} ≤ ${a[j+1]} → sıra doğru, dokunma.`)}
+    done.add(n-1-p);fr({},`${p+1}. tur bitti: en büyük eleman <b>${a[n-1-p]}</b> sona yüzdü ve yerine oturdu.`);
+    if(!any){for(let i=0;i<n;i++)done.add(i);fr({},`Bu turda hiç yer değiştirme olmadı → dizi <b>sıralı</b>, erken bitirildi.`);break}}
+  for(let i=0;i<n;i++)done.add(i);
+  fr({},`Sıralandı. ${cmp} karşılaştırma, ${sw} yer değiştirme. En kötü durumda n(n−1)/2 = ${n*(n-1)/2} karşılaştırma → <b>O(n²)</b>.`);return R}
+function gSel(a0){const a=a0.slice(),R=[],n=a.length;const fr=(st,p,x)=>{const s={};for(let i=0;i<fx;i++)s[i]="ok";R.push({k:"arr",a:a.slice(),st:Object.assign(s,st),p,x})};let fx=0;
+  fr({},{},`Seçerek sıralama: sıralanmamış kısımdaki <b>en küçük</b> elemanı bul, o kısmın <b>ilk elemanıyla</b> yer değiştir.`);
+  for(let i=0;i<n-1;i++){let m=i;fr({[i]:"cur"},{[i]:"min"},`${i+1}. tur: aday en küçük a[${i}] = ${a[i]}.`);
+    for(let j=i+1;j<n;j++){if(a[j]<a[m]){m=j;fr({[m]:"cur"},{[m]:"min"},`a[${j}] = ${a[j]} daha küçük → yeni en küçük.`)}else fr({[m]:"cur",[j]:"dim"},{[m]:"min",[j]:"j"},`a[${j}] = ${a[j]} ≥ ${a[m]} → değişmez.`)}
+    if(m!==i){fr({[i]:"new",[m]:"new"},{},`En küçük ${a[m]}, ilk eleman ${a[i]} ile yer değiştiriyor.`);[a[i],a[m]]=[a[m],a[i]]}
+    fx=i+1;fr({},{},`${a[i]} yerine oturdu. Kalan alt diziyle devam.`)}
+  fx=n;fr({},{},`Sıralandı. Her turda en küçük seçildi → toplam n(n−1)/2 karşılaştırma, <b>O(n²)</b>.`);return R}
+
+/* ---------- Ü6 ---------- */
+const LX=k=>55+k*104;
+function lstate(vals,extra){const nodes=vals.map((v,k)=>({id:"n"+k,v,x:LX(k),y:70,shape:"box",nul:k===vals.length-1&&!(extra&&extra.noNul)}));
+  if(nodes[0])nodes[0].lab="Head";const edges=[];for(let k=0;k<vals.length-1;k++)edges.push({a:"n"+k,b:"n"+(k+1)});return {nodes,edges}}
+function gLL(vals,op,v,after){const R=[],W=Math.max(SW(),LX(vals.length)+40),H=215;
+  const fr=(st,x,res)=>R.push(Object.assign({k:"net",w:W,h:H,x},st,res?{res}:{}));
+  const base=()=>lstate(vals);
+  fr(base(),`Liste: <b>${vals.join(" → ")}</b>. Her düğümde iki alan var: <b>Veri</b> ve <b>Sonraki</b> (bir sonraki düğümün adresi).`);
+  if(op==="bas"){let s=base();s.nodes.push({id:"y",v,x:LX(0)+10,y:160,shape:"box",c:"new",lab:"yeni"});fr(s,`Yeni düğüm <b>${v}</b> oluşturuldu.`);
+    s=base();s.nodes.push({id:"y",v,x:LX(0)+10,y:160,shape:"box",c:"new",lab:"yeni"});if(s.nodes[0])s.nodes[0].lab="";s.edges.push({a:"y",b:"n0",c:"new"});fr(s,`1) yeni.Sonraki = Head (eski ilk düğüm ${vals[0]}).`);
+    const nv=[v].concat(vals);s=lstate(nv);s.nodes[0].c="new";fr(s,`2) Head = yeni. Başa ekleme listeyi gezmeyi gerektirmez → <b>O(1)</b>.`,nv);return R}
+  if(op==="son"){const k=vals.length-1;for(let i=0;i<=k;i++){const s=base();s.nodes[i].c="cur";for(let j=0;j<i;j++)s.nodes[j].c="dim";fr(s,i<k?`Sonu bulmak için gez: ${vals[i]}.Sonraki boş değil → ilerle.`:`${vals[i]}.Sonraki = ∅ → son düğüm bulundu.`)}
+    let s=base();s.nodes[k].c="cur";s.nodes[k].nul=false;s.nodes.push({id:"y",v,x:LX(k+1),y:70,shape:"box",c:"new",nul:true,lab:"yeni"});s.edges.push({a:"n"+k,b:"y",c:"new"});
+    fr(s,`Son düğümün Sonraki alanına yeni düğümün adresi yazıldı. Yeni düğüm son düğüm oldu (Sonraki = ∅).`);
+    const nv=vals.concat([v]);s=lstate(nv);s.nodes[nv.length-1].c="new";fr(s,`Sona ekleme: önce sona kadar gezmek gerekir → <b>O(n)</b>.`,nv);return R}
+  if(op==="ara"){const k=vals.indexOf(after);if(k<0){fr(base(),`Listede <b>${after}</b> yok; araya ekleme yapılamaz.`);return R}
+    for(let i=0;i<=k;i++){const s=base();s.nodes[i].c="cur";for(let j=0;j<i;j++)s.nodes[j].c="dim";fr(s,i<k?`${after} aranıyor: ${vals[i]} değil → Sonraki'ye geç.`:`${after} bulundu (önceki düğüm).`)}
+    const nx=LX(k)+52;let s=base();s.nodes[k].c="cur";s.nodes.push({id:"y",v,x:nx,y:160,shape:"box",c:"new",lab:"yeni"});fr(s,`Yeni düğüm <b>${v}</b> oluşturuldu.`);
+    s=base();s.nodes[k].c="cur";s.nodes.push({id:"y",v,x:nx,y:160,shape:"box",c:"new",lab:"yeni"});if(k+1<vals.length)s.edges.push({a:"y",b:"n"+(k+1),c:"new"});else s.nodes[s.nodes.length-1].nul=true;
+    fr(s,`1) ÖNCE yeni.Sonraki = ${after}.Sonraki (${k+1<vals.length?vals[k+1]:"∅"}). Böylece listenin geri kalanı kaybolmaz.`);
+    s=base();s.nodes[k].c="cur";s.nodes[k].nul=false;s.edges=s.edges.filter(e=>e.a!=="n"+k);s.nodes.push({id:"y",v,x:nx,y:160,shape:"box",c:"new",lab:"yeni",nul:k+1>=vals.length});if(k+1<vals.length)s.edges.push({a:"y",b:"n"+(k+1),c:"new"});s.edges.push({a:"n"+k,b:"y",c:"new"});
+    fr(s,`2) SONRA ${after}.Sonraki = yeni. Eski bağ koptu, zincir yeni düğümden geçiyor.`);
+    const nv=vals.slice(0,k+1).concat([v],vals.slice(k+1));s=lstate(nv);s.nodes[k+1].c="new";fr(s,`Ekleme tamam: <b>${nv.join(" → ")}</b>.`,nv);return R}
+  if(op==="sil"){const k=vals.indexOf(v);if(k<0){fr(base(),`Listede <b>${v}</b> yok.`);return R}
+    if(k===0){let s=base();s.nodes[0].c="no";fr(s,`Silinecek düğüm ilk düğüm (Head).`);s=base();s.nodes[0].c="no";s.nodes[0].lab="";if(s.nodes[1])s.nodes[1].lab="Head";fr(s,`Head = Head.Sonraki. Artık liste ${vals[1]??"∅"} ile başlıyor.`);
+      const nv=vals.slice(1);fr(nv.length?lstate(nv):{nodes:[],edges:[]},`Silindi. Kalan: <b>${nv.join(" → ")||"boş liste"}</b>.`,nv);return R}
+    for(let i=0;i<=k;i++){const s=base();s.nodes[i].c=i===k?"no":"cur";for(let j=0;j<i-1;j++)s.nodes[j].c="dim";if(i===k)s.nodes[k-1].c="cur";fr(s,i<k?`${v} aranıyor: ${vals[i]} değil → ilerle (önceki düğümü akılda tut).`:`${v} bulundu. Önceki düğüm: ${vals[k-1]}.`)}
+    let s=base();s.nodes[k-1].c="cur";s.nodes[k].c="no";s.edges=s.edges.filter(e=>e.a!=="n"+(k-1));if(k+1<vals.length)s.edges.push({a:"n"+(k-1),b:"n"+(k+1),c:"new",loopUnder:1});else s.nodes[k-1].nul=true;
+    s.nodes[k].y=150;fr(s,`${vals[k-1]}.Sonraki = ${v}.Sonraki. Silinen düğüm zincirden çıktı (atlandı).`);
+    const nv=vals.slice(0,k).concat(vals.slice(k+1));fr(lstate(nv),`Silindi: <b>${nv.join(" → ")}</b>.`,nv);return R}
+  return R}
+function gLT(){const v=[10,20,30],W=Math.max(SW(),360),R=[];
+  let s=lstate(v);R.push(Object.assign({k:"net",w:W,h:190,x:`<b>Tek bağlantılı liste:</b> her düğüm yalnızca <b>sonraki</b> düğümü gösterir. Sadece ileri gidilir; son düğümün Sonraki'si ∅.`},s));
+  s=lstate(v);s.edges=[];for(let k=0;k<2;k++){s.edges.push({a:"n"+k,b:"n"+(k+1),off:-8});s.edges.push({a:"n"+(k+1),b:"n"+k,off:8,back:1,c:"new"})}
+  R.push(Object.assign({k:"net",w:W,h:190,x:`<b>Çift bağlantılı liste:</b> her düğümde <b>Önceki</b> ve <b>Sonraki</b> link var. İleri ve geri gezilebilir; önceki düğüme kolay erişilir. Bedeli: düğüm başına fazladan bellek.`},s));
+  s=lstate(v,{noNul:1});s.nodes[2].nul=false;s.edges.push({a:"n2",b:"n0",loop:1,c:"new"});
+  R.push(Object.assign({k:"net",w:W,h:200,x:`<b>Dairesel bağlantılı liste:</b> son düğüm ∅ yerine <b>ilk düğümü</b> gösterir. Listenin sonu yoktur; gezinme sürekli <b>başa döner</b>.`},s));return R}
+
+/* ---------- Ü7 ---------- */
+function tIns(r,v){if(!r)return {v,l:null,r:null};let c=r;for(;;){if(v<c.v){if(!c.l){c.l={v,l:null,r:null};break}c=c.l}else if(v>c.v){if(!c.r){c.r={v,l:null,r:null};break}c=c.r}else break}return r}
+function tNet(r,cls,W){const nodes=[],edges=[];let i=0;const ord=[];(function io(n,d){if(!n)return;io(n.l,d+1);ord.push([n,d]);io(n.r,d+1)})(r,0);
+  const n=ord.length,step=Math.min(72,(W-50)/Math.max(n-1,1)),x0=(W-step*(n-1))/2,rr=Math.max(13,Math.min(23,step/2-2));const pos=new Map();ord.forEach(([nd,d],k)=>pos.set(nd,[x0+k*step,44+d*64]));
+  (function w(nd){if(!nd)return;const[x,y]=pos.get(nd);nodes.push({id:"t"+nd.v,v:nd.v,x,y,r:rr,c:cls[nd.v]||""});[nd.l,nd.r].forEach(ch=>{if(ch){edges.push({a:"t"+nd.v,b:"t"+ch.v,dir:false,c:cls["e"+ch.v]||""});w(ch)}})})(r);
+  const dep=ord.reduce((m,o)=>Math.max(m,o[1]),0);return {nodes,edges,h:44+dep*64+44,w:W}}
+function gBST(vals){const R=[],W=SW();let r=null;const fr=(cls,x)=>R.push(Object.assign({k:"net",x},r?tNet(r,cls,W):{nodes:[],edges:[],h:120,w:W}));
+  vals=[...new Set(vals)];fr({},`Boş ağaç. Eklenecek değerler: <b>${vals.join(", ")}</b>. Kural: <b>küçük sola, büyük sağa</b>.`);
+  vals.forEach((v,ix)=>{if(!r){r={v,l:null,r:null};fr({[v]:"new"},`${v} ilk değer → <b>kök</b> oldu.`);return}
+    let c=r;const path={};for(;;){path[c.v]="cur";const go=v<c.v?"l":"r";fr(Object.assign({},path),`${v} ${v<c.v?"&lt;":"&gt;"} ${c.v} → <b>${v<c.v?"sola":"sağa"}</b> git.`);path[c.v]="dim";if(!c[go])break;c=c[go]}
+    tIns(r,v);fr({[v]:"new",["e"+v]:"new"},`Boş yer bulundu: ${v}, ${c.v} düğümünün <b>${v<c.v?"sol":"sağ"} çocuğu</b> oldu.`)});
+  let h=0;(function d(n,k){if(!n)return;h=Math.max(h,k);d(n.l,k+1);d(n.r,k+1)})(r,1);
+  const inc=vals.every((v,i)=>!i||v>vals[i-1]),dec=vals.every((v,i)=>!i||v<vals[i-1]);
+  fr({},inc&&vals.length>2?`Değerler hep artarak geldi → her düğüm sağa eklendi: <b>SAĞA ÇARPIK ağaç</b>. Yükseklik ${h} = eleman sayısı; liste gibi davranır, arama O(n).`:dec&&vals.length>2?`Değerler hep azalarak geldi → <b>SOLA ÇARPIK ağaç</b>. Liste gibi davranır.`:`Ağaç hazır. Yükseklik: ${h}. Dengeli ağaçta arama O(log n) olur.`);return R}
+function gTrv(vals,mode){const R=[],W=SW();let r=null;[...new Set(vals)].forEach(v=>r=tIns(r,v));if(!r)return R;
+  const nm={in:"İç Kök (Sol → Kök → Sağ)",pre:"Önce Kök (Kök → Sol → Sağ)",post:"Sonra Kök (Sol → Sağ → Kök)"}[mode];
+  const out=[],cls={};const fr=x=>R.push(Object.assign({k:"net",x,o:"Çıktı: <b>"+(out.join(" , ")||"—")+"</b>"},tNet(r,Object.assign({},cls),W)));
+  fr(`<b>${nm}</b> gezinmesi kökten başlar. Her düğüm için aynı kural tekrar uygulanır.`);
+  const visit=(n,why)=>{Object.keys(cls).forEach(k=>{if(cls[k]==="cur")cls[k]="ok"});cls[n.v]="cur";out.push(n.v);fr(why)};
+  (function g(n){if(!n)return;
+    if(mode==="pre"){visit(n,`<b>${n.v}</b> yazıldı (önce KÖK). Sonra sol, sonra sağ alt ağaç.`);g(n.l);g(n.r)}
+    else if(mode==="in"){g(n.l);visit(n,`<b>${n.v}</b>: sol alt ağacı bitti → şimdi KÖK yazılır, sonra sağ alt ağaca geçilir.`);g(n.r)}
+    else{g(n.l);g(n.r);visit(n,`<b>${n.v}</b>: sol ve sağ alt ağaçları bitti → KÖK en sonda yazılır.`)}})(r);
+  Object.keys(cls).forEach(k=>cls[k]="ok");const sorted=out.every((v,i)=>!i||v>out[i-1]);
+  fr(mode==="in"?`Bitti. Çıktı <b>küçükten büyüğe sıralı</b> → İç Kök gezinme ikili arama ağacında sıralı listeyi verir.`:mode==="pre"?`Bitti. Çıktı <b>kök (${r.v}) ile başladı</b>. Önce Kök, ağacın yapısını kopyalamak/kaydetmek için kullanılır.`:`Bitti. Çıktı <b>kök (${r.v}) ile bitti</b>. Sonra Kök, ağacı silerken kullanılır (önce çocuklar silinir).${sorted?"":""}`);return R}
+
+/* ---------- Ü8 ---------- */
+const GP={a:[90,70],b:[250,40],c:[250,170],d:[420,100],e:[420,230],f:[570,170]};
+const GU=[["a","b"],["a","c"],["b","d"],["c","d"],["c","e"],["d","f"],["e","f"]];
+const gNodes=(cls,sub)=>{const W=Math.min(SW(),660),r=W<500?19:23;return Object.keys(GP).map(k=>({id:k,v:k,x:Math.round(r+14+(GP[k][0]-90)/480*(W-2*r-28)),y:GP[k][1],r,c:cls[k]||"",sub:sub&&sub[k]}))};
+function gGr(dir){const R=[],E=[];const es=()=>dir?"E = { "+E.map(e=>"("+e[0]+", "+e[1]+")").join(", ")+" }":"E = { "+E.map(e=>"{"+e[0]+", "+e[1]+"}").join(", ")+" }";
+  const fr=(cls,x,sub)=>R.push({k:"net",w:Math.min(SW(),660),h:270,nodes:gNodes(cls,sub),edges:E.map((e,i)=>({a:e[0],b:e[1],dir:!!dir,c:i===E.length-1&&!sub?"new":""})),x,o:"V = { a, b, c, d, e, f }<br>"+es()});
+  fr({},`${dir?"Yönlü":"Yönsüz"} graf G = (V, E). Önce 6 düğüm (V) var, henüz kenar yok.`);
+  GU.forEach(e=>{const ee=dir&&e[0]==="c"&&e[1]==="d"?["d","c"]:e;E.push(ee);fr({[ee[0]]:"cur",[ee[1]]:"cur"},dir?`Kenar (${ee[0]}, ${ee[1]}): ok <b>${ee[0]}'dan ${ee[1]}'ye</b>. Sıra önemli: (${ee[0]}, ${ee[1]}) ≠ (${ee[1]}, ${ee[0]}).`:`Kenar {${ee[0]}, ${ee[1]}}: iki yönlü bağlantı. {${ee[0]}, ${ee[1]}} = {${ee[1]}, ${ee[0]}}.`)});
+  const sub={};Object.keys(GP).forEach(k=>{if(dir){const o=E.filter(e=>e[0]===k).length,i=E.filter(e=>e[1]===k).length;sub[k]="gir "+i+" · çık "+o}else sub[k]="derece "+E.filter(e=>e.includes(k)).length});
+  fr({},dir?`Yönlü grafta her düğümün <b>giren</b> ve <b>çıkan</b> derecesi ayrı sayılır.`:`Derece = düğüme bağlı kenar sayısı. Derecelerin toplamı = 2 × kenar sayısı = ${2*E.length}.`,sub);return R}
+function gBFS(mode,st){const R=[],adj={};Object.keys(GP).forEach(k=>adj[k]=[]);GU.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});Object.values(adj).forEach(l=>l.sort());
+  const vis=[],cls={},q=[st];const lab=mode==="bfs"?"Kuyruk (ilk giren ilk çıkar)":"Yığın (son giren ilk çıkar)";
+  const fr=x=>R.push({k:"net",w:Math.min(SW(),660),h:270,nodes:gNodes(Object.assign({},cls)),edges:GU.map(e=>({a:e[0],b:e[1],dir:false})),x,o:`${lab}: [ ${q.join(", ")} ]<br>Ziyaret sırası: <b>${vis.join(" → ")||"—"}</b>`});
+  const seen=new Set([st]);cls[st]="q";fr(`${mode==="bfs"?"BFS":"DFS"} ${st} düğümünden başlar; ${st} ${mode==="bfs"?"kuyruğa":"yığına"} eklendi.`);
+  while(q.length){const n=mode==="bfs"?q.shift():q.pop();if(mode==="dfs"&&vis.includes(n))continue;
+    Object.keys(cls).forEach(k=>{if(cls[k]==="cur")cls[k]="ok"});cls[n]="cur";vis.push(n);
+    const nb=adj[n].filter(x=>mode==="bfs"?!seen.has(x):!vis.includes(x));
+    if(mode==="bfs"){nb.forEach(x=>{seen.add(x);q.push(x);cls[x]="q"})}else{nb.slice().reverse().forEach(x=>{const i=q.indexOf(x);if(i>=0)q.splice(i,1);q.push(x);cls[x]="q"})}
+    fr(`<b>${n}</b> ${mode==="bfs"?"kuyruğun başından":"yığının tepesinden"} alındı ve ziyaret edildi. ${nb.length?"Ziyaret edilmemiş komşuları ("+nb.join(", ")+") "+(mode==="bfs"?"kuyruğun sonuna":"yığına")+" eklendi.":"Yeni komşu yok."}`)}
+  Object.keys(cls).forEach(k=>cls[k]="ok");fr(mode==="bfs"?`Bitti. BFS önce yakın komşuları gezdi: <b>katman katman</b> ilerledi.`:`Bitti. DFS bir yoldan <b>gidebildiği kadar derine</b> indi, çıkmaza gelince geri döndü.`);return R}
+
+/* ---------- arayüz ---------- */
+function inputs(){const b=$("vzIn"),d=DM[curD];b.innerHTML="";const add=h=>{const w=document.createElement("div");w.className="vrow";w.innerHTML=h;b.append(w);return w};
+  if(d.in==="arr")add(`<label>Dizi<input id="vzA" value="${esc(opt.a??d.def)}" inputmode="numeric"></label>`+(d.t!==undefined?`<label class="sm">Aranan<input id="vzT2" value="${esc(opt.t??d.t)}" inputmode="numeric"></label>`:""));
+  if(d.in==="ll"){add(`<label>Liste<input id="vzA" value="${esc(opt.a??d.def)}" inputmode="numeric"></label>`);
+    add(`<label>İşlem<select id="vzOp"><option value="bas">Başa ekle</option><option value="son">Sona ekle</option><option value="ara">Araya ekle</option><option value="sil">Sil</option></select></label><label class="sm">Değer<input id="vzV" value="${esc(opt.v??25)}" inputmode="numeric"></label><label class="sm" id="vzAfL">Şundan sonra<input id="vzAf" value="${esc(opt.af??20)}" inputmode="numeric"></label>`);
+    $("vzOp").value=opt.op||"ara";const sy=()=>{$("vzAfL").style.display=$("vzOp").value==="ara"?"":"none"};$("vzOp").onchange=()=>{sy();build()};sy()}
+  if(d.in==="tree"||d.in==="trv"){add(`<label>Değerler<input id="vzA" value="${esc(opt.a??d.def)}" inputmode="numeric"></label>`);
+    if(d.in==="tree")add(`<span class="vpre"><button data-v="50, 30, 70, 20, 40, 60, 80">Dengeli örnek</button><button data-v="5, 10, 15, 20, 25">Sağa çarpık (5…25)</button><button data-v="40, 20, 60, 10, 30, 50, 70, 25">Karışık</button></span>`);
+    else add(`<span class="vpre" id="vzMd"><button data-m="in">İç Kök</button><button data-m="pre">Önce Kök</button><button data-m="post">Sonra Kök</button></span>`)}
+  if(d.in==="gr")add(`<span class="vpre" id="vzMd"><button data-m="0">Yönsüz graf</button><button data-m="1">Yönlü graf</button></span>`);
+  if(d.in==="bfs")add(`<span class="vpre" id="vzMd"><button data-m="bfs">BFS (genişlik)</button><button data-m="dfs">DFS (derinlik)</button></span><label class="sm">Başlangıç<select id="vzSt">${Object.keys(GP).map(k=>`<option>${k}</option>`).join("")}</select></label>`);
+  b.querySelectorAll(".vpre button[data-v]").forEach(x=>x.onclick=()=>{$("vzA").value=x.dataset.v;build()});
+  const md=$("vzMd");if(md){const def={trv:"in",gr:"0",bfs:"bfs"}[curD];if(!opt.m)opt.m=def;md.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x.dataset.m===opt.m);x.onclick=()=>{opt.m=x.dataset.m;md.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));build()}})}
+  if($("vzSt")){$("vzSt").value=opt.st||"a";$("vzSt").onchange=build}
+  b.querySelectorAll("input").forEach(x=>{x.onchange=build;x.onkeydown=e=>{if(e.key==="Enter")build()}});
+  b.querySelectorAll("input").forEach(x=>{let to;x.oninput=()=>{clearTimeout(to);to=setTimeout(build,700)}})}
+function build(){stop();const d=DM[curD],v=id=>$(id)?$(id).value:"";
+  if($("vzA"))opt.a=v("vzA");if($("vzT2"))opt.t=v("vzT2");if($("vzOp"))opt.op=v("vzOp");if($("vzV"))opt.v=v("vzV");if($("vzAf"))opt.af=v("vzAf");if($("vzSt"))opt.st=v("vzSt");
+  let A=nums(opt.a??d.def);if(!A.length)A=nums(d.def);
+  const one=(s,def)=>{const n=nums(s);return n.length?n[0]:def};
+  F=curD==="lin"?gLin(A,one(opt.t,d.t)):curD==="bin"?gBin(A,one(opt.t,d.t)):curD==="bub"?gBub(A):curD==="sel"?gSel(A):
+    curD==="ll"?gLL(A.slice(0,6),opt.op||"ara",one(opt.v,25),one(opt.af,20)):curD==="lt"?gLT():curD==="bst"?gBST(A.slice(0,10)):
+    curD==="trv"?gTrv(A.slice(0,10),opt.m||"in"):curD==="gr"?gGr(opt.m==="1"):gBFS(opt.m||"bfs",opt.st||"a");
+  fi=0;draw()}
+function draw(){const f=F[fi];if(!f)return;$("vzS").innerHTML=f.k==="arr"?arrSvg(f):netSvg(f);const sv=$("vzS").querySelector("svg");if(sv&&f.k==="net"&&f.w>SW()+1){sv.style.width=f.w+"px";const c=sv.querySelector(".vc.new,.vc.no,.vc.cur");if(c){const bb=c.getBBox();$("vzS").scrollLeft=Math.max(0,bb.x+bb.width/2-$("vzS").clientWidth/2)}}$("vzT").innerHTML=f.x||"";$("vzO").innerHTML=f.o||"";$("vzO").style.display=f.o?"":"none";
+  $("vzC").textContent="Adım "+(fi+1)+" / "+F.length;$("vzB").style.width=(F.length>1?fi/(F.length-1)*100:100)+"%";
+  $("vzP").disabled=fi===0;$("vzN").disabled=fi===F.length-1;
+  if(f.res&&fi===F.length-1&&$("vzA")){$("vzA").value=f.res.join(", ");opt.a=$("vzA").value}}
+function stop(){if(tm){clearInterval(tm);tm=null}$("vzPl").textContent="▶ Oynat"}
+function play(){if(tm){stop();return}if(fi>=F.length-1){fi=0;draw()}$("vzPl").textContent="⏸ Durdur";tm=setInterval(()=>{if(fi<F.length-1){fi++;draw()}else stop()},1400)}
+function tabs(){const u=$("vzU");u.innerHTML="";UN.forEach(x=>{const b=document.createElement("button");b.className="vtab"+(x.u===curU?" on":"");const p=x.t.split(" · ");b.innerHTML="<b>"+p[0]+"</b><small>"+p[1]+"</small>";b.onclick=()=>{curU=x.u;curD=x.d[0];opt={};tabs()};u.append(b)});
+  const dd=$("vzD");dd.innerHTML="";UN.find(x=>x.u===curU).d.forEach(k=>{const b=document.createElement("button");b.className="vdm"+(k===curD?" on":"");b.textContent=DM[k].n;b.onclick=()=>{curD=k;opt={};tabs()};dd.append(b)});
+  const mn=DM[curD].mn.split("\n");$("vzM").innerHTML=esc(mn[0])+(mn[1]?"<br>"+esc(mn[1]):"");
+  $("vzQ").textContent="✏️ Ünite "+curU+" alıştırmasını çöz";inputs();build()}
+window.openViz=()=>{show("viz");tabs()};
+$("vzBack").onclick=()=>{stop();home()};
+$("vzP").onclick=()=>{stop();if(fi>0){fi--;draw()}};
+$("vzN").onclick=()=>{stop();if(fi<F.length-1){fi++;draw()}};
+$("vzR").onclick=()=>{stop();fi=0;draw()};
+$("vzPl").onclick=play;
+$("vzQ").onclick=()=>{stop();const k=COURSES.find(c=>c.id==="vy");if(!k)return;setup(k);srcOn={qs:false,ek:false,al:true,bz:false};unitOn={5:0,6:0,7:0,8:0};unitOn[curU]=1;drawSrc()};
+document.addEventListener("keydown",e=>{if($("viz").classList.contains("hide")||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(e.key==="ArrowLeft")$("vzP").click();else if(e.key==="ArrowRight")$("vzN").click();else if(e.key===" "){e.preventDefault();play()}});
+})();
+
+$("vizBtn").onclick=()=>openViz();
 home();
 </script>
 </body>
