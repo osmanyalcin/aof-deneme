@@ -84,15 +84,23 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
 .hide{display:none}
 .back{background:none;border:0;color:var(--ac);padding:8px 0;font-size:15px;font-weight:600}
 
-.pl{width:100%;border-collapse:separate;border-spacing:0 6px}
-.pr{display:grid;grid-template-columns:92px 1fr 150px;gap:8px 12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px}
-.pr.done{background:#dcfce7;border-color:#86efac}.pr.prog{background:#fef9c3;border-color:#fde047}.pr.today{outline:3px solid var(--ac)}.pr.exam{background:#fee2e2;border-color:#fca5a5}
-.pr .d{font-weight:700;font-size:14px}.pr .d small{display:block;color:var(--mu);font-weight:500}
-.pr .t b{display:block;font-size:15px}.pr .t span{color:var(--mu);font-size:13px}
-.pr select{width:100%;min-height:42px;border-radius:10px;border:2px solid var(--ln);background:var(--card);color:var(--tx);font-size:15px;padding:0 8px}
-.pk{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
-.pw{margin:14px 0 4px;font-weight:800;color:var(--ac)}
-@media(max-width:560px){.pr{grid-template-columns:70px 1fr}.pr select{grid-column:1/3}}
+.pk{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin:4px 0 12px;padding-bottom:2px;scrollbar-width:none}.pk::-webkit-scrollbar{display:none}.pk .chip{flex:none;min-height:40px;padding:8px 14px;font-size:14px}
+.pw{margin:18px 0 8px;font-weight:800;color:var(--ac);font-size:15px}
+.cd{display:flex;align-items:center;gap:16px}
+.cdn{font-size:46px;font-weight:800;line-height:1;color:var(--ac);min-width:70px;text-align:center}
+.cdt b{display:block;font-size:19px}.cdt span{display:block;color:var(--mu);font-size:14px;margin-top:2px}
+.pr2{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:12px;margin:0 0 8px;color:var(--tx);font:inherit}
+.pr2 .ck{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--mu);display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff}
+.pr2.done{background:var(--okb);border-color:transparent}.pr2.done .ck{background:var(--ok);border-color:var(--ok)}.pr2.done .t b{text-decoration:line-through;opacity:.75}
+.pr2.prog .ck{border-color:var(--tipl);background:var(--tip);color:var(--tipt)}
+.pr2.late{border-color:var(--no)}.pr2.late .w b{color:var(--no)}
+.pr2.today:not(.done){border-color:var(--ac)}.pr2.today .w b{color:var(--ac)}
+.pr2.rest,.pr2.exam{cursor:default}.pr2.rest .ck,.pr2.exam .ck{border:0;font-size:22px}.pr2.exam{background:var(--soft);border-color:var(--ac)}
+.pr2 .t{flex:1;min-width:0}.pr2 .t b{display:block;font-size:15px}.pr2 .t span{display:block;color:var(--mu);font-size:13px;margin-top:2px}
+.pr2 .w{flex:none;text-align:right;font-size:12px;color:var(--mu)}.pr2 .w b{display:block;font-size:13px;color:var(--tx)}
+.pemp{color:var(--mu);font-size:14px;margin:0 0 8px}
+.pgrp>summary{cursor:pointer;font-weight:700;color:var(--mu);margin:18px 0 8px}.pgrp.late>summary{color:var(--no)}
+#planBtn small{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-top:2px}
 
 .dock .in{max-width:728px}.dock .in.two{display:flex;gap:10px}.dock .in.two button{flex:1 1 0;width:auto;min-width:0;min-height:52px;border-radius:16px;font-weight:700;font-size:16px}
 .dock .navb{background:var(--card);border:2px solid var(--ln);color:var(--tx);box-shadow:0 4px 14px rgba(15,23,42,.06)}.dock .navb:disabled{opacity:.5;color:var(--mu)}.dock .in.two button{min-height:54px;padding:12px 16px;margin:0;font-size:16px;letter-spacing:0;text-transform:none}
@@ -178,14 +186,14 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
 </section>
 
 <section id="plan" class="hide">
-  <div class="hero"><button class="back" id="plBack">← Derslere dön</button><h1>📅 Güz 2026 Çalışma Planı</h1><p>Ara sınav: 5-6 Aralık 2026 · Final: 16-17 Ocak 2027. Durumu seç, tamamlananlar yeşile döner; kayıt bu cihazda tutulur.</p></div>
+  <div class="hero"><button class="back" id="plBack">← Derslere dön</button><h1>📅 Final Çalışma Planı</h1><p>Görevi bitirince üstüne dokun, tamamlandı olarak işaretlenir. Kayıt bu cihazda tutulur.</p></div>
   <div class="pull card">
-    <div class="stats"><div class="stat"><b id="plDone">0</b><span>Tamamlanan</span></div><div class="stat"><b id="plLeft">0</b><span>Kalan görev</span></div><div class="stat"><b id="plDays">0</b><span>Finale gün</span></div></div>
-    <div class="bar" style="margin:12px 0 4px"><i id="plBar"></i></div><small id="plInfo" style="color:var(--mu)"></small>
-    <div class="pk" id="plF"></div>
-    <div id="plList"></div>
-    <small style="color:var(--mu)">Orijinal tablo: <a href="https://docs.google.com/spreadsheets/d/17XjN-82WOixwxbbNncTzCJAAC8VC0CF4rti3jPYXr4g/edit?gid=42138597#gid=42138597" target="_blank" rel="noopener">Google Sheets</a> (buradaki durum Sheets ile otomatik eşitlenmez).</small>
+    <div class="cd"><div class="cdn" id="plDays">0</div><div class="cdt"><b id="plDaysT">gün kaldı</b><span id="plExam"></span></div></div>
+    <div class="bar" style="margin:16px 0 4px"><i id="plBar"></i></div><small id="plInfo" style="color:var(--mu)"></small>
   </div>
+  <div class="pk" id="plF"></div>
+  <div id="plList"></div>
+  <small style="color:var(--mu);display:block;margin-top:12px">Orijinal tablo: <a href="https://docs.google.com/spreadsheets/d/17XjN-82WOixwxbbNncTzCJAAC8VC0CF4rti3jPYXr4g/edit?gid=42138597#gid=42138597" target="_blank" rel="noopener">Google Sheets</a> (buradaki durum Sheets ile otomatik eşitlenmez).</small>
 </section>
 
 <section id="result" class="hide">
@@ -232,7 +240,7 @@ function home(){
     const p=document.createElement("span");p.className="pill";p.textContent=(k.qs.length+k.ek.length+(k.al||[]).length+k.bz.length)+" soru";
     b.append(ic,d,p);b.onclick=()=>setup(k);c.append(b);
   });
-  renderResume();$("sQs").textContent=tq;$("sCourses").textContent=COURSES.length;
+  renderResume();planBadge();$("sQs").textContent=tq;$("sCourses").textContent=COURSES.length;
   $("sDone").textContent=COURSES.reduce((a,k)=>a+((store[k.id]||{}).n||0),0);
   show("home");
 }
@@ -450,36 +458,57 @@ let pstore={},pf="all";try{pstore=JSON.parse(localStorage.getItem("aofPlan")||"{
 const psave=()=>{try{localStorage.setItem("aofPlan",JSON.stringify(pstore))}catch(e){}};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const pkey=(r,i)=>i+"|"+r[0]+"|"+r[2]+"|"+r[3];
+const FINAL="2027-01-16";
+const pday=s=>{const a=new Date(s+"T00:00:00"),b=new Date();b.setHours(0,0,0,0);return Math.round((a-b)/864e5)};
+const prel=n=>n===0?"Bugün":n===1?"Yarın":n===-1?"Dün":n>1?n+" gün sonra":(-n)+" gün önce";
+const PIC={"Veri Yapıları":"🌳","Programlama II":"💻","Web Arayüz Programlama":"🌐","Mobil Uygulama Geliştirme":"📱","Tüm dersler":"📚"};
+const isTask=r=>!r[6]&&r[5]>0;
+const pitems=()=>PLAN.map((r,i)=>({r,i,k:pkey(r,i),n:pday(r[0])}));
+const pdone=x=>pstore[x.k]==="Tamamlandı";
+function planSummary(){const all=pitems(),t=all.filter(x=>isTask(x.r));
+  return{days:pday(FINAL),tasks:t,done:t.filter(pdone).length,late:t.filter(x=>x.n<0&&!pdone(x)).length,today:t.filter(x=>x.n===0&&!pdone(x)).length}}
+function planBadge(){const s=planSummary(),b=$("planBtn");b.textContent="📅 Çalışma Planı";const sm=document.createElement("small");
+  sm.textContent=(s.days>0?"Finale "+s.days+" gün":s.days===0?"Final bugün 🍀":"Final geçti")+(s.today?" · Bugün "+s.today+" görev":"")+(s.late?" · ⚠️ "+s.late+" geciken":"");b.append(sm)}
+function prow(x){
+  const r=x.r,task=isTask(r),dn=task&&pdone(x),prog=task&&!dn&&pstore[x.k]==="Devam ediyor";
+  const row=document.createElement(task?"button":"div");
+  row.className="pr2"+(r[6]?" exam":!task?" rest":dn?" done":prog?" prog":"")+(task&&!dn&&x.n<0?" late":"")+(x.n===0?" today":"");
+  const ck=document.createElement("span");ck.className="ck";ck.setAttribute("aria-hidden","true");ck.textContent=r[6]?"🎯":!task?"😌":dn?"✓":prog?"◐":"";
+  const t=document.createElement("div");t.className="t";const tb=document.createElement("b");
+  tb.textContent=(PIC[r[2]]||"📘")+" "+r[2]+(r[3]&&r[3]!=="—"?" · "+r[3]:"");const ts=document.createElement("span");ts.textContent=r[4]+(r[5]?" · "+r[5]+" dk":"");t.append(tb,ts);
+  const w=document.createElement("div");w.className="w";const wb=document.createElement("b");wb.textContent=prel(x.n);
+  w.append(wb,document.createTextNode(new Date(r[0]+"T00:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short",weekday:"short"})));
+  row.append(ck,t,w);
+  if(task){row.setAttribute("aria-pressed",String(dn));row.setAttribute("aria-label",tb.textContent+", "+r[4]+", "+prel(x.n)+(dn?", tamamlandı":", tamamlanmadı"));
+    row.onclick=()=>{if(dn)delete pstore[x.k];else pstore[x.k]="Tamamlandı";psave();planDraw()}}
+  return row}
 function planDraw(){
-  const today=iso(new Date()),L=$("plList");L.innerHTML="";
-  const tasks=PLAN.map((r,i)=>[r,i]).filter(x=>!x[0][6]);
-  const done=tasks.filter(x=>pstore[pkey(x[0],x[1])]==="Tamamlandı").length;
-  $("plDone").textContent=done;$("plLeft").textContent=tasks.length-done;
-  const fin=new Date("2027-01-16T00:00:00"),n0=new Date();n0.setHours(0,0,0,0);
-  $("plDays").textContent=Math.max(0,Math.round((fin-n0)/864e5));
-  $("plBar").style.width=Math.round(done/tasks.length*100)+"%";
-  const late=tasks.filter(x=>x[0][0]<today&&pstore[pkey(x[0],x[1])]!=="Tamamlandı").length;
-  $("plInfo").textContent="%"+Math.round(done/tasks.length*100)+" tamamlandı"+(late?" · ⚠️ "+late+" geciken görev":"");
+  const s=planSummary(),L=$("plList");L.innerHTML="";
+  $("plDays").textContent=Math.max(0,s.days);
+  $("plDaysT").textContent=s.days>0?"gün kaldı":s.days===0?"Final bugün! 🍀":"Final geçti";
+  $("plExam").textContent="Final: 16–17 Ocak 2027 (Cmt–Paz)";
+  const pct=s.tasks.length?Math.round(s.done/s.tasks.length*100):0;
+  $("plBar").style.width=pct+"%";
+  $("plInfo").textContent="%"+pct+" tamamlandı · "+s.done+" / "+s.tasks.length+" görev"+(s.late?" · ⚠️ "+s.late+" geciken":"");
   const F=$("plF");F.innerHTML="";
-  [["all","Hepsi"],["todo","Bekleyenler"],["late","Gecikenler"],["today","Bugün ve sonrası"]].concat(["Veri Yapıları","Programlama II","Web Arayüz Programlama","Mobil Uygulama Geliştirme"].map(x=>[x,x])).forEach(f=>{
+  [["all","Hepsi"]].concat(["Veri Yapıları","Programlama II","Web Arayüz Programlama","Mobil Uygulama Geliştirme"].map(x=>[x,PIC[x]+" "+x])).forEach(f=>{
     const b=document.createElement("button");b.className="chip"+(pf===f[0]?" on":"");b.textContent=f[1];b.onclick=()=>{pf=f[0];planDraw()};F.append(b)});
+  const it=pitems().filter(x=>pf==="all"||pf==="todo"||pf==="late"||pf==="today"||x.r[2]===pf||x.r[2]==="Tüm dersler");
+  const head=(t,box)=>{const h=document.createElement("div");h.className="pw";h.textContent=t;(box||L).append(h)};
+  head("📌 Bugün");const td=it.filter(x=>x.n===0);
+  if(td.length)td.forEach(x=>L.append(prow(x)));else{const p=document.createElement("p");p.className="pemp";p.textContent="Bugün için planlı görev yok.";L.append(p)}
+  const late=it.filter(x=>x.n<0&&isTask(x.r)&&!pdone(x));
+  if(late.length){const g=document.createElement("details");g.className="pgrp late";g.open=late.length<=3;
+    const sm=document.createElement("summary");sm.textContent="⚠️ Gecikenler ("+late.length+")";g.append(sm);
+    const all=document.createElement("button");all.className="chip";all.style.cssText="width:100%;margin:0 0 8px";all.textContent="✓ Hepsini tamamlandı işaretle";
+    all.onclick=()=>confirmBox(late.length+" geciken görevin hepsi tamamlandı olarak işaretlensin mi?","Evet, işaretle",()=>{late.forEach(x=>pstore[x.k]="Tamamlandı");psave();planDraw()});
+    g.append(all);late.forEach(x=>g.append(prow(x)));L.append(g)}
   let wk="";
-  PLAN.forEach((r,i)=>{
-    const s=r[6]?"":(pstore[pkey(r,i)]||ST[0]);
-    if(pf==="todo"&&(s==="Tamamlandı"||r[6]))return;
-    if(pf==="late"&&!(r[0]<today&&!r[6]&&s!=="Tamamlandı"))return;
-    if(pf==="today"&&r[0]<today)return;
-    if(!["all","todo","late","today"].includes(pf)&&r[2]!==pf&&r[2]!=="Tüm dersler")return;
-    const d=new Date(r[0]+"T00:00:00"),w=new Date(d);w.setDate(d.getDate()-((d.getDay()+6)%7));
-    const wl=iso(w);if(wl!==wk){wk=wl;const h=document.createElement("div");h.className="pw";h.textContent=w.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" haftası";L.append(h)}
-    const row=document.createElement("div");row.className="pr"+(r[6]?" exam":s==="Tamamlandı"?" done":s==="Devam ediyor"?" prog":"")+(r[0]===today?" today":"");
-    const dv=document.createElement("div");dv.className="d";dv.innerHTML="<span></span><small></small>";dv.firstChild.textContent=d.toLocaleDateString("tr-TR",{day:"2-digit",month:"2-digit"});dv.lastChild.textContent=r[1]+(r[0]===today?" · BUGÜN":"");
-    const tv=document.createElement("div");tv.className="t";const tb=document.createElement("b");tb.textContent=r[2]+" · "+r[3];const ts=document.createElement("span");ts.textContent=r[4]+(r[5]?" · "+r[5]+" dk":"");tv.append(tb,ts);
-    row.append(dv,tv);
-    if(!r[6]){const se=document.createElement("select");ST.forEach(o=>{const op=document.createElement("option");op.textContent=o;op.selected=o===s;se.append(op)});
-      se.onchange=()=>{pstore[pkey(r,i)]=se.value;psave();planDraw()};row.append(se)}
-    L.append(row);
-  });
+  it.filter(x=>x.n>0).forEach(x=>{const d=new Date(x.r[0]+"T00:00:00"),w=new Date(d);w.setDate(d.getDate()-((d.getDay()+6)%7));
+    const wl=iso(w);if(wl!==wk){wk=wl;head(wk<=iso(new Date())?"Bu hafta":w.toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" haftası")}
+    L.append(prow(x))});
+  const past=it.filter(x=>x.n<0&&!(isTask(x.r)&&!pdone(x)));
+  if(past.length){const g=document.createElement("details");g.className="pgrp";const sm=document.createElement("summary");sm.textContent="✅ Geçmiş günler ("+past.length+")";g.append(sm);past.forEach(x=>g.append(prow(x)));L.append(g)}
 }
 $("planBtn").onclick=()=>{show("plan");planDraw()};
 $("plBack").onclick=()=>home();
