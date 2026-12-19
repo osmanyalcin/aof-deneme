@@ -21,7 +21,7 @@ Kullanıcıyla her zaman **Türkçe** konuş.
 ## Özellikler
 - Test motoru: önceki/sonraki soru, soru listesi (renk açıklamalı), "👁 Cevabı göster" (doğru sayılmaz), kaydet ve çık, "Kaldığın yerden devam et", sonuçta yanlışlar listesi + tekrar.
 - Ana sayfa arama, 📅 Çalışma Planı (localStorage `aofPlan`), 🎬 Veri Yapıları Görsel Anlatım (Ü5–8, 10 adım adım animasyon: arama/sıralama, bağlantılı liste, ikili arama ağacı + gezinmeler, graf + BFS/DFS).
-- İlerleme localStorage `aof` (+ `aofT` zaman damgası). Cihazlar arası eşitleme: isteğe bağlı Google Apps Script (ayar `aofSync`, kod ana sayfadaki "Eşitleme" bölümünde) veya dışa/içe aktarma kodu.
+- İlerleme yalnızca tarayıcıda, localStorage `aof` içinde. Cihazlar arası eşitleme/yedek bölümü kaldırıldı (Aralık 2026).
 - Açık ve koyu tema (CSS değişkenleri, `prefers-color-scheme`).
 
 ## Kurallar

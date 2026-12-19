@@ -110,7 +110,7 @@ pre{background:var(--code);color:var(--codet);padding:14px;border-radius:12px;ov
 .wl pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;overflow:auto;font-size:13px;margin:8px 0}
 .resume{width:100%;text-align:left;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0;border-radius:18px;padding:16px;margin-bottom:12px;font-weight:700;font-size:16px}
 .resume small{display:block;font-weight:500;opacity:.9;margin-top:4px}
-#syncBox input,#syncBox textarea{box-sizing:border-box}.fbx{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card);margin-top:8px}.fbx .verdict{border-radius:0;margin:0;padding:12px 16px;font-size:16px}.fbx .verdict div{margin-top:4px;font-weight:500;font-size:15px}.fbx .verdict div b{font-weight:700}.fbx .tip{border:0;border-radius:0;background:transparent;color:var(--tx);padding:14px 16px 4px;line-height:1.55}.fbx .tip b{color:var(--tipk);margin-bottom:4px}.fbx .mnem{margin:10px 12px 12px;border-left-width:4px;line-height:1.5}
+.fbx{border:1px solid var(--ln);border-radius:16px;overflow:hidden;background:var(--card);margin-top:8px}.fbx .verdict{border-radius:0;margin:0;padding:12px 16px;font-size:16px}.fbx .verdict div{margin-top:4px;font-weight:500;font-size:15px}.fbx .verdict div b{font-weight:700}.fbx .tip{border:0;border-radius:0;background:transparent;color:var(--tx);padding:14px 16px 4px;line-height:1.55}.fbx .tip b{color:var(--tipk);margin-bottom:4px}.fbx .mnem{margin:10px 12px 12px;border-left-width:4px;line-height:1.5}
 .qleg{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--mu);margin-top:4px}.qleg span{display:inline-flex;align-items:center;gap:5px}.qleg i{width:10px;height:10px;border-radius:3px;border:1.5px solid var(--ln);background:var(--card)}.qleg i.ok{background:var(--okb);border-color:var(--ok)}.qleg i.no{background:var(--nob);border-color:var(--no)}.qleg i.seen{background:var(--sb);border-color:var(--st)}
 .vtabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}.vtabs .chip{white-space:nowrap;min-height:42px;padding:8px 14px;font-size:14px}
 .vdms{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.vdm{border:1px solid var(--ln);background:transparent;border-radius:999px;padding:7px 14px;font-size:14px;color:var(--mu);font-weight:600}.vdm.on{background:var(--ac);border-color:var(--ac);color:#fff}
@@ -167,28 +167,6 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
     <button class="chip" id="planBtn" style="width:100%;min-height:54px;margin-bottom:12px">📅 Çalışma Planı (takip)</button>
     <button class="chip" id="vizBtn" style="width:100%;min-height:54px;margin-bottom:12px">🎬 Veri Yapıları Görsel Anlatım</button>
     <div class="card" style="padding:14px"><input id="q" type="search" placeholder="🔍 Kelime ara (soru, şık, tüyo)…" autocomplete="off" style="width:100%;font-size:16px;padding:12px 14px;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx)"><div id="sres" style="margin-top:10px"></div></div>
-    <details class="card" id="syncBox" style="padding:14px;margin-top:12px"><summary style="font-weight:700;cursor:pointer">☁️ Cihazlar arası eşitleme ve yedek</summary>
-      <p style="color:var(--mu);font-size:14px">İlerlemen ve kaldığın soru tarayıcıda saklanır; her cihaz/tarayıcı ayrı olduğu için şirket ve kişisel bilgisayar birbirini görmez. Aşağıdan eşitlemeyi açarsan ikisi de aynı kayıtla çalışır.</p>
-      <div id="syncMsg" style="font-weight:700;margin:6px 0"></div>
-      <b>1) Otomatik eşitleme (bir kez kurulur)</b>
-      <input id="syUrl" placeholder="Apps Script web uygulaması adresi (…/exec)" style="width:100%;font-size:15px;padding:10px;margin:6px 0;border:2px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx)">
-      <input id="syKey" placeholder="Eşitleme anahtarı (kendi belirlediğin gizli bir kelime)" style="width:100%;font-size:15px;padding:10px;margin:6px 0;border:2px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx)">
-      <div class="row"><button class="chip" id="syGo">Kaydet ve eşitle</button><button class="chip" id="syNow">Şimdi eşitle</button><button class="chip" id="syOff">Kapat</button></div>
-      <details><summary style="cursor:pointer;color:var(--ac);font-weight:600">Kurulum adımları ve Apps Script kodu</summary>
-        <ol style="font-size:14px;color:var(--mu)"><li>script.google.com → Yeni proje → aşağıdaki kodu yapıştır, kaydet.</li><li>Dağıt → Yeni dağıtım → Tür: Web uygulaması; Yürüt: Ben; Erişim: Herkes → Dağıt, çıkan /exec adresini kopyala.</li><li>Bu adresi ve istediğin bir anahtarı yukarı yaz; <b>her cihazda aynı ikisini</b> gir.</li></ol>
-        <pre id="gsCode" style="background:#0f172a;color:#e2e8f0;border-radius:10px;padding:10px;overflow:auto;font-size:12px">function doGet(e){
-  var v=PropertiesService.getScriptProperties().getProperty("d_"+e.parameter.key)||"{}";
-  return ContentService.createTextOutput(v).setMimeType(ContentService.MimeType.JSON);
-}
-function doPost(e){
-  var b=JSON.parse(e.postData.contents);
-  PropertiesService.getScriptProperties().setProperty("d_"+b.key,JSON.stringify(b.doc));
-  return ContentService.createTextOutput('{"ok":true}').setMimeType(ContentService.MimeType.JSON);
-}</pre></details>
-      <b style="display:block;margin-top:12px">2) Kurulumsuz: kodla aktar</b>
-      <div class="row"><button class="chip" id="exBtn">Kodu oluştur ve kopyala</button><button class="chip" id="imBtn">Koddan yükle</button></div>
-      <textarea id="exTxt" rows="3" placeholder="Kod burada görünür; diğer cihazda buraya yapıştırıp 'Koddan yükle'ye bas" style="width:100%;font-size:13px;padding:10px;border:2px solid var(--ln);border-radius:12px;background:var(--card);color:var(--tx)"></textarea>
-    </details>
 
   </div>
 </section>
@@ -275,9 +253,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const L="ABCDE";
 let course=null,want=10,list=[],idx=0,right=0,wrong=[],locked=false,streak=0;
 let store={};try{store=JSON.parse(localStorage.getItem("aof")||"{}")}catch(e){}
-let T=0;try{T=+(localStorage.getItem("aofT")||0)}catch(e){}
-const touch=()=>{T=Date.now();try{localStorage.setItem("aofT",String(T))}catch(e){}schedPush()};
-const save=()=>{try{localStorage.setItem("aof",JSON.stringify(store))}catch(e){}touch()};
+const save=()=>{try{localStorage.setItem("aof",JSON.stringify(store))}catch(e){}};
 
 function home(){
   const c=$("courses");c.innerHTML="";let tq=0;
@@ -508,7 +484,7 @@ $("q").oninput=search;
 const PLAN=[["2026-12-07", "Pazartesi", "Veri Yapıları", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-08", "Salı", "Programlama II", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-09", "Çarşamba", "Web Arayüz Programlama", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-10", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 5", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-11", "Cuma", "Veri Yapıları", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-12", "Cumartesi", "Programlama II", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-12", "Cumartesi", "Web Arayüz Programlama", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-13", "Pazar", "Mobil Uygulama Geliştirme", "Ünite 6", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-13", "Pazar", "Tüm dersler", "Ünite 5", "Ünite 5 sorularını tekrar çöz, yanlışları deftere yaz", 45, 0], ["2026-12-14", "Pazartesi", "Veri Yapıları", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-15", "Salı", "Programlama II", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-16", "Çarşamba", "Web Arayüz Programlama", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-17", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 7", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-18", "Cuma", "Veri Yapıları", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-19", "Cumartesi", "Programlama II", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-19", "Cumartesi", "Web Arayüz Programlama", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-20", "Pazar", "Mobil Uygulama Geliştirme", "Ünite 8", "Ünite çalış: soruları gör, özet, PDF kitap, ünite sonu soruları", 75, 0], ["2026-12-20", "Pazar", "Tüm dersler", "Ünite 6-7", "Ünite 6-7 sorularını tekrar çöz, yanlışları deftere yaz", 45, 0], ["2026-12-21", "Pazartesi", "Veri Yapıları", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-22", "Salı", "Programlama II", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-23", "Çarşamba", "Web Arayüz Programlama", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-24", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 5-8", "Çıkmış sorular", 60, 0], ["2026-12-25", "Cuma", "Tüm dersler", "Ünite 5-8", "Zayıf ünitelere dön", 60, 0], ["2026-12-26", "Cumartesi", "Tüm dersler", "Ünite 5-8", "Yanlış defterini oku + ek soru", 90, 0], ["2026-12-27", "Pazar", "Tüm dersler", "—", "Dinlenme / esnek gün", 0, 0], ["2026-12-28", "Pazartesi", "Veri Yapıları", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2026-12-29", "Salı", "Programlama II", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2026-12-30", "Çarşamba", "Web Arayüz Programlama", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2026-12-31", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 1-4", "Özet tekrar + ara sınav yanlışları", 60, 0], ["2027-01-01", "Cuma", "Tüm dersler", "—", "Dinlenme / esnek gün", 0, 0], ["2027-01-02", "Cumartesi", "Tüm dersler", "Ünite 1-8", "Zayıf ünitelere dön", 90, 0], ["2027-01-03", "Pazar", "Tüm dersler", "Ünite 1-8", "Zayıf ünitelere dön", 90, 0], ["2027-01-04", "Pazartesi", "Veri Yapıları", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-05", "Salı", "Programlama II", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-06", "Çarşamba", "Web Arayüz Programlama", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-07", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 1-8", "eKampüs deneme sınavı (8 ünite)", 60, 0], ["2027-01-08", "Cuma", "Tüm dersler", "Ünite 1-8", "Yanlış defterini oku", 45, 0], ["2027-01-09", "Cumartesi", "Tüm dersler", "Ünite 1-8", "4 dersin genel denemesi + analiz", 120, 0], ["2027-01-10", "Pazar", "Tüm dersler", "Ünite 1-8", "Zayıf ünitelere dön", 90, 0], ["2027-01-11", "Pazartesi", "Veri Yapıları", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-12", "Salı", "Programlama II", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-13", "Çarşamba", "Web Arayüz Programlama", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-14", "Perşembe", "Mobil Uygulama Geliştirme", "Ünite 1-8", "Ünite özetleri + altı çizili tanımlar", 45, 0], ["2027-01-15", "Cuma", "Tüm dersler", "Ünite 1-8", "Hafif tekrar: sadece yanlış defteri, erken uyu", 30, 0], ["2027-01-16", "Cumartesi", "Tüm dersler", "—", "FİNAL SINAVI", 0, 1], ["2027-01-17", "Pazar", "Tüm dersler", "—", "FİNAL SINAVI", 0, 1]];
 const ST=["Yapılmadı","Devam ediyor","Tamamlandı"];
 let pstore={},pf="all";try{pstore=JSON.parse(localStorage.getItem("aofPlan")||"{}")}catch(e){}
-const psave=()=>{try{localStorage.setItem("aofPlan",JSON.stringify(pstore))}catch(e){}touch()};
+const psave=()=>{try{localStorage.setItem("aofPlan",JSON.stringify(pstore))}catch(e){}};
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const pkey=(r,i)=>i+"|"+r[0]+"|"+r[2]+"|"+r[3];
 function planDraw(){
@@ -553,27 +529,6 @@ function renderResume(){
   const sm=document.createElement("small");sm.textContent=k.name+" · Soru "+(Math.min(s.i,n-1)+1)+" / "+n;e.append(sm);
   e.onclick=resume;b.append(e);
 }
-let spT=null;const syncCfg=()=>{try{return JSON.parse(localStorage.getItem("aofSync")||"null")}catch(e){return null}};
-const docNow=()=>({t:T,aof:store,plan:pstore});
-function smsg(m,bad){const e=$("syncMsg");if(e){e.textContent=m;e.style.color=bad?"var(--no)":"var(--ok)"}}
-function schedPush(){if(!syncCfg())return;clearTimeout(spT);spT=setTimeout(syncPush,1500)}
-async function syncPush(){const c=syncCfg();if(!c)return;
-  try{await fetch(c.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({key:c.key,doc:docNow()})});smsg("☁️ Eşitlendi "+new Date().toLocaleTimeString("tr-TR"))}catch(e){smsg("Eşitlenemedi (internet/adres?)",1)}}
-function applyDoc(d){store=d.aof||{};pstore=d.plan||{};T=d.t||Date.now();
-  try{localStorage.setItem("aof",JSON.stringify(store));localStorage.setItem("aofPlan",JSON.stringify(pstore));localStorage.setItem("aofT",String(T))}catch(e){}}
-async function syncPull(){const c=syncCfg();if(!c)return;smsg("Eşitleniyor…");
-  try{const r=await fetch(c.url+(c.url.includes("?")?"&":"?")+"key="+encodeURIComponent(c.key),{cache:"no-store"});const d=await r.json();
-    if(d&&d.t&&d.t>T){applyDoc(d);smsg("☁️ Diğer cihazdaki kayıt yüklendi");if(!$("home").classList.contains("hide"))home()}
-    else{await syncPush()}}catch(e){smsg("Eşitlenemedi (internet/adres?)",1)}}
-function fillSync(){const c=syncCfg()||{};$("syUrl").value=c.url||"";$("syKey").value=c.key||"";smsg(c.url?"Eşitleme açık":"Eşitleme kapalı: kayıtlar sadece bu cihazda")}
-$("syGo").onclick=()=>{const u=$("syUrl").value.trim(),k=$("syKey").value.trim();if(!/^https:\/\//.test(u)||!k){smsg("Adres https:// ile başlamalı ve anahtar boş olmamalı",1);return}
-  try{localStorage.setItem("aofSync",JSON.stringify({url:u,key:k}))}catch(e){}syncPull()};
-$("syNow").onclick=()=>syncPull();
-$("syOff").onclick=()=>{try{localStorage.removeItem("aofSync")}catch(e){}fillSync()};
-$("exBtn").onclick=()=>{const c=btoa(unescape(encodeURIComponent(JSON.stringify(docNow()))));$("exTxt").value=c;try{navigator.clipboard.writeText(c)}catch(e){}$("exTxt").select();smsg("Kod oluşturuldu"+" (kopyalandı)")};
-$("imBtn").onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($("exTxt").value.trim()))));if(!d||typeof d.aof!=="object")throw 0;applyDoc(d);touch();smsg("Kayıt yüklendi ✓");home()}catch(e){smsg("Kod geçersiz",1)}};
-document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncPull()});
-fillSync();syncPull();
 /* ===== Veri Yapıları görsel anlatım ===== */
 (function(){
 const UN=[
