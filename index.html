@@ -137,6 +137,15 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
 #dlgT{margin:0 0 18px;font-size:17px;font-weight:600}
 .dlgb{display:flex;gap:10px}.dlgb button{flex:1 1 0;min-width:0;margin:0}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.opt.sel{background:var(--soft);border-color:var(--ac)}.opt.sel .l{background:var(--ac);color:#fff}
+.qn.ans{background:var(--soft);border-color:var(--ac);color:var(--ac)}.qleg i.ans{background:var(--soft);border-color:var(--ac)}
+#score.low{background:var(--nob);color:var(--no)}
+#quiz.exam .kh{display:none}
+.rnotes{text-align:center;font-size:14px;color:var(--mu);margin:-6px 0 14px}.rnotes div{margin:3px 0}
+.wkc{padding:16px;border-color:var(--ac)}.wkc>b{display:block;font-size:17px}.wkc>small{display:block;color:var(--mu);margin-top:2px}.wkc .row{margin:12px 0 6px}.wkc .chip{min-height:42px;padding:8px 14px;font-size:14px}.wkc .wki{font-size:12px;margin-top:6px}
+.pr2 .pt{display:flex;gap:12px;align-items:center;flex:1;min-width:0;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
+div.pt{cursor:default}
+.pgo{flex:none;width:44px;height:44px;border-radius:12px;border:0;background:var(--ac);color:#fff;font-size:15px;box-shadow:0 4px 12px rgba(79,70,229,.25)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -148,6 +157,7 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
   <div class="pull">
     <div class="stats"><div class="stat"><b id="sCourses">4</b><span>Ders</span></div><div class="stat"><b id="sQs">0</b><span>Soru</span></div><div class="stat"><b id="sDone">0</b><span>Çözülen deneme</span></div></div>
     <div id="resumeBox"></div>
+    <div id="wkBox"></div>
     <div class="sec">Dersini seç</div>
     <div id="courses"></div>
     <div class="sec">Araçlar</div>
@@ -163,7 +173,8 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
     <b>Soru kaynağı</b><div class="row" id="srcs"></div><div class="row" id="units" style="display:none;margin-top:8px"></div><small id="srcNote" style="color:var(--mu)"></small><div style="height:8px"></div><b>Kaç soru çözmek istersin?</b>
     <div class="row" id="counts"></div>
     <div class="row" style="align-items:center"><span>veya kendin yaz:</span><input type="number" id="custom" min="1" inputmode="numeric"></div>
-    <div style="height:6px"></div>
+    <div style="height:8px"></div><b>Mod</b><div class="row" id="modes"></div><small id="modeNote" style="color:var(--mu)"></small>
+    <div style="height:14px"></div>
     <button class="primary" id="start">Denemeyi başlat →</button>
   </div>
 </section>
@@ -186,7 +197,7 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
 </section>
 
 <section id="plan" class="hide">
-  <div class="hero"><button class="back" id="plBack">← Derslere dön</button><h1>📅 Final Çalışma Planı</h1><p>Görevi bitirince üstüne dokun, tamamlandı olarak işaretlenir. Kayıt bu cihazda tutulur.</p></div>
+  <div class="hero"><button class="back" id="plBack">← Derslere dön</button><h1>📅 Final Çalışma Planı</h1><p>▶ ile görevin testini başlat; test bitince görev kendiliğinden tamamlanır. Elle işaretlemek için göreve dokun.</p></div>
   <div class="pull card">
     <div class="cd"><div class="cdn" id="plDays">0</div><div class="cdt"><b id="plDaysT">gün kaldı</b><span id="plExam"></span></div></div>
     <div class="bar" style="margin:16px 0 4px"><i id="plBar"></i></div><small id="plInfo" style="color:var(--mu)"></small>
@@ -197,12 +208,13 @@ dialog#dlg::backdrop{background:rgba(10,12,20,.55)}
 </section>
 
 <section id="result" class="hide">
-  <div class="hero" style="padding-bottom:40px"><h1>Deneme bitti</h1><p id="rInfo"></p></div>
+  <div class="hero" style="padding-bottom:40px"><h1 id="rTitle">Deneme bitti</h1><p id="rInfo"></p></div>
   <div class="pull card">
     <svg class="ring" width="150" height="150" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--ln)" stroke-width="12"/><circle id="ringP" cx="60" cy="60" r="52" fill="none" stroke="var(--ac)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .8s"/><text id="ringT" x="60" y="68" text-anchor="middle" font-size="26" font-weight="700" fill="var(--tx)"></text></svg>
     <div class="big" id="rScore"></div>
     <p class="msg" id="rMsg"></p>
     <p class="rcmp hide" id="rCmp"></p>
+    <div class="rnotes" id="rNotes"></div>
     <button class="primary hide" id="retry">Sadece yanlışlarımı tekrar çöz</button>
     <div style="height:10px"></div>
     <button class="ghost" id="again">Yeni deneme</button>
@@ -234,13 +246,14 @@ function home(){
     const ic=document.createElement("div");ic.className="ic";ic.textContent=m[0];
     const d=document.createElement("div");d.className="tx";
     const t=document.createElement("b");t.textContent=k.name;
-    const sm=document.createElement("small");sm.textContent=s.n?"Son: %"+s.last+" · En iyi: %"+s.best+" · "+s.n+" deneme":"Henüz deneme çözmedin";
+    const due=wkDue(k.id).length;
+    const sm=document.createElement("small");sm.textContent=(s.n?"Son: %"+s.last+" · En iyi: %"+s.best+" · "+s.n+" deneme":"Henüz deneme çözmedin")+(due?" · 🔁 "+due+" tekrar":"");
     d.append(t,sm);
     if(s.n){const bt=document.createElement("div");bt.className="best";bt.innerHTML="<i style='width:"+s.best+"%'></i>";d.append(bt)}
     const p=document.createElement("span");p.className="pill";p.textContent=(k.qs.length+k.ek.length+(k.al||[]).length+k.bz.length)+" soru";
     b.append(ic,d,p);b.onclick=()=>setup(k);c.append(b);
   });
-  renderResume();planBadge();$("sQs").textContent=tq;$("sCourses").textContent=COURSES.length;
+  renderResume();renderWk();planBadge();$("sQs").textContent=tq;$("sCourses").textContent=COURSES.length;
   $("sDone").textContent=COURSES.reduce((a,k)=>a+((store[k.id]||{}).n||0),0);
   show("home");
 }
@@ -250,21 +263,33 @@ const RM=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const fmtStem=s=>String(s||"").replace(/^\s*-\s+/,"• ").replace(/([.:;?!])\s+-\s+(?=\S)/g,"$1\n• ");
 const codeUp=q=>!!(q[1]||q[5])&&/yukarıda/i.test(q[0])&&!/aşağıda\s/i.test(q[0].replace(/aşağıdaki\S*/gi,""));
 function confirmBox(msg,ok,cb){const d=$("dlg");$("dlgT").textContent=msg;$("dlgOk").textContent=ok;$("dlgOk").onclick=()=>{d.close();cb()};$("dlgNo").onclick=()=>d.close();d.showModal();$("dlgNo").focus()}
-const SRC=[["qs","Çıkmış sorular"],["ek","ekampüs denemeleri"],["al","Alıştırmalar (Ünite 5–8)"],["bz","Benzer sorular"]];
-let srcOn={qs:true,ek:false,al:false,bz:false};
+const SRC=[["wk","🔁 Zayıf sorularım"],["qs","Çıkmış sorular"],["ek","ekampüs denemeleri"],["al","Alıştırmalar (Ünite 5–8)"],["bz","Benzer sorular"]];
+const SRC0={wk:false,qs:false,ek:false,al:false,bz:false};
+let srcOn=Object.assign({},SRC0,{qs:true});
 let unitOn={5:1,6:1,7:1,8:1};
 const qUnit=q=>+((q[0].match(/^\[Ü(\d)\]/)||[])[1]||0);
-const srcList=s=>s==="al"?(course.al||[]).filter(q=>unitOn[qUnit(q)]):(course[s]||[]);
+/* ---- Zayıf sorular havuzu: yanlış/görülen soru girer; farklı günlerde 2 kez doğru yapılınca çıkar ---- */
+const tday=()=>iso(new Date());
+const wkAll=cid=>Object.keys(store.wk||{}).filter(id=>store.wk[id].c===cid&&QMAP[id]);
+const wkDue=cid=>wkAll(cid).filter(id=>{const e=store.wk[id];return e.w!==tday()&&e.d!==tday()});
+function wkMark(id,ok){
+  const W=store.wk||(store.wk={}),e=W[id],t=tday();
+  if(!ok){if(!e&&S&&S.wx)S.wx.a++;W[id]={c:(e&&e.c)||S.cid,s:0,n:((e&&e.n)||0)+1,w:t,d:null};return}
+  if(!e||e.w===t||e.d===t)return;
+  e.s=(e.s||0)+1;e.d=t;if(e.s>=2){delete W[id];if(S&&S.wx)S.wx.r++}else if(S&&S.wx)S.wx.p=(S.wx.p||0)+1
+}
+const srcAll=s=>s==="wk"?wkAll(course.id).map(id=>QMAP[id]):(course[s]||[]);
+const srcList=s=>s==="al"?(course.al||[]).filter(q=>unitOn[qUnit(q)]):srcAll(s);
 const pool=()=>SRC.reduce((a,s)=>srcOn[s[0]]?a.concat(srcList(s[0])):a,[]);
 function setup(k){
   course=k;theme(k);
   $("setupTitle").textContent=(META[k.id]||[""])[0]+" "+k.name;
   $("setupInfo").textContent="Kaynak seç, soru sayısını belirle. Sıra ve şıklar her seferinde karışır.";
-  srcOn={qs:true,ek:false,al:false,bz:false};unitOn={5:1,6:1,7:1,8:1};drawSrc();show("setup");
+  srcOn=Object.assign({},SRC0,{qs:true});unitOn={5:1,6:1,7:1,8:1};drawSrc();drawMode();show("setup");
 }
 function drawSrc(){
   const sb=$("srcs");sb.innerHTML="";
-  SRC.forEach(s=>{const n=(course[s[0]]||[]).length;if(!n)return;
+  SRC.forEach(s=>{const n=srcAll(s[0]).length;if(!n)return;
     const b=document.createElement("button");b.className="chip"+(srcOn[s[0]]?" on":"");b.textContent=s[1]+" ("+(s[0]==="al"&&srcOn.al?srcList("al").length+"/"+n:n)+")";
     b.onclick=()=>{srcOn[s[0]]=!srcOn[s[0]];if(!pool().length)srcOn[s[0]]=true;drawSrc()};sb.append(b)});
   const ub=$("units");ub.innerHTML="";ub.style.display=srcOn.al?"flex":"none";
@@ -276,7 +301,7 @@ function drawSrc(){
       const b=document.createElement("button");b.className="chip"+(unitOn[u]?" on":"");b.textContent="Ünite "+u+" ("+m+")";
       b.onclick=()=>{if(us.every(x=>unitOn[x])){us.forEach(x=>unitOn[x]=0);unitOn[u]=1}else{unitOn[u]=unitOn[u]?0:1;if(!us.some(x=>unitOn[x]))unitOn[u]=1}drawSrc()};ub.append(b)});
   }
-  $("srcNote").textContent=srcOn.bz?"Benzer sorular Claude tarafından hazırlandı, resmî soru değildir.":srcOn.al?"ekampüs Alıştırmalar (Çevrimiçi), çözümlü. İstediğin üniteyi (veya birkaçını) seç.":srcOn.ek?"ekampüs deneme sınavlarındaki çözümlü sorular.":"AÖF çıkmış sınav soruları.";
+  $("srcNote").textContent=srcOn.wk?"Yanlış yaptığın ya da cevabını gördüğün sorular. Farklı günlerde 2 kez doğru yapınca havuzdan çıkar.":srcOn.bz?"Benzer sorular Claude tarafından hazırlandı, resmî soru değildir.":srcOn.al?"ekampüs Alıştırmalar (Çevrimiçi), çözümlü. İstediğin üniteyi (veya birkaçını) seç.":srcOn.ek?"ekampüs deneme sınavlarındaki çözümlü sorular.":"AÖF çıkmış sınav soruları.";
   const n=pool().length;const box=$("counts");box.innerHTML="";
   [10,20,30,50,100,n].filter((v,i,a)=>v<=n&&a.indexOf(v)===i).forEach(v=>{
     const b=document.createElement("button");b.className="chip";b.textContent=v===n?"Tümü ("+n+")":v;
@@ -287,7 +312,14 @@ function drawSrc(){
 function mark(){document.querySelectorAll("#counts .chip").forEach(b=>b.classList.toggle("on",+b.dataset.v===want&&!$("custom").value))}
 $("custom").oninput=e=>{const v=parseInt(e.target.value,10);if(v>=1){want=Math.min(v,pool().length)}mark()};
 $("setupBack").onclick=()=>{resetTheme();home()};
-$("start").onclick=()=>begin(shuffle(pool()).slice(0,want));
+let mode="learn";
+function drawMode(){
+  const box=$("modes");box.innerHTML="";
+  [["learn","📖 Öğrenme"],["exam","📝 Sınav (süreli)"]].forEach(([m,t])=>{const b=document.createElement("button");b.className="chip"+(mode===m?" on":"");b.textContent=t;b.setAttribute("aria-pressed",String(mode===m));b.onclick=()=>{mode=m;drawMode()};box.append(b)});
+  $("modeNote").textContent=mode==="exam"?"Soru başına 1,5 dakika süre. Doğru cevaplar ve tüyolar sınav bitince gösterilir; bitirene kadar cevabını değiştirebilirsin.":"Her sorudan sonra doğru cevabı ve tüyoyu hemen görürsün.";
+  $("start").textContent=mode==="exam"?"Sınavı başlat →":"Denemeyi başlat →";
+}
+$("start").onclick=()=>begin(shuffle(pool()).slice(0,want),{exam:mode==="exam"});
 
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return(h>>>0).toString(36)};
 const qid=q=>hash(q[0]+"|"+q[2]+"|"+(q[1]||"")+"|"+(q[5]||""));
@@ -297,10 +329,29 @@ const base=q=>[q[2]].concat(q[3]);
 const perm=()=>shuffle([0,1,2,3,4]).join("");
 function stat(id){const a=S.a[id];if(!a)return"blank";if(a.k!=null){const q=QMAP[id];return base(q)[+S.o[id][a.k]]===q[2]?"ok":"no"}return a.s?"seen":"blank"}
 function counts(){const c={ok:0,no:0,seen:0,blank:0};S.ids.forEach(id=>c[stat(id)]++);return c}
+const live=()=>S&&S.ex&&!S.fin;
+const dstat=id=>live()?(S.a[id]?"ans":"blank"):stat(id);
 function persist(){if(!S)return;store.sess=S.fin?null:S;save()}
-function begin(qs){
+let TM=null;
+const mmss=s=>{s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function stopTimer(){clearInterval(TM);TM=null}
+function drawTop(){
+  const n=S.ids.length,c=counts(),sc=$("score");
+  if(live()){const an=Object.keys(S.a).length;sc.textContent="⏱ "+mmss(S.left);sc.classList.toggle("low",S.left<=60);$("barI").style.width=(an/n*100)+"%"}
+  else{sc.textContent="✓ "+c.ok+"  ✗ "+c.no;sc.classList.remove("low");$("barI").style.width=((c.ok+c.no+c.seen)/n*100)+"%"}
+}
+function tick(){
+  if(!live()){stopTimer();return}
+  if($("quiz").classList.contains("hide"))return;
+  S.left--;drawTop();if(S.left%10===0)persist();
+  if(S.left<=0){stopTimer();S.timeUp=1;if($("dlg").open)$("dlg").close();finish()}
+}
+function begin(qs,opt){
+  opt=opt||{};stopTimer();
   const seen={},u=qs.filter(q=>{const i=qid(q);if(seen[i])return false;seen[i]=1;return true});
-  S={cid:course.id,ids:u.map(qid),i:0,a:{},o:{},fin:0};
+  S={cid:course.id,ids:u.map(qid),i:0,a:{},o:{},fin:0,wx:{a:0,r:0}};
+  if(opt.exam){S.ex=1;S.dur=S.left=Math.round(u.length*90)}
+  if(opt.pk)S.pk=opt.pk;
   u.forEach(q=>{S.o[qid(q)]=perm()});persist();show("quiz");ask();
 }
 function resume(){
@@ -310,11 +361,12 @@ function resume(){
 }
 function ask(){
   const id=S.ids[S.i],q=QMAP[id],a=S.a[id],st=stat(id),n=S.ids.length;
-  const c=counts();
+  if(!S.wx)S.wx={a:0,r:0};
   $("prog").textContent="Soru "+(S.i+1)+" / "+n;
-  $("score").textContent="✓ "+c.ok+"  ✗ "+c.no;
-  $("barI").style.width=((c.ok+c.no+c.seen)/n*100)+"%";
-  $("ctag").textContent=course.name;
+  drawTop();if(live()&&!TM)TM=setInterval(tick,1000);
+  $("ctag").textContent=course.name+(live()?" · 📝 Sınav":"");
+  $("quit").textContent=live()?"Sınavı bitir":"Testi bitir";
+  $("quiz").classList.toggle("exam",!!live());
   const se=$("stem");se.textContent=fmtStem(q[0]);se.classList.toggle("hide",!q[0]);
   if(codeUp(q))se.before($("qimg"),$("code"));else se.after($("qimg"),$("code"));
   const im=$("qimg");if(q[5]){im.src=q[5];im.classList.remove("hide")}else{im.classList.add("hide");im.removeAttribute("src")}
@@ -327,7 +379,7 @@ function ask(){
     const x=document.createElement("span");x.textContent=t;
     b.append(l,x);b.dataset.t=t;b.dataset.j=j;b.onclick=()=>pick(j);o.append(b);
   }
-  $("revBtn").classList.toggle("hide",st!=="blank");
+  $("revBtn").classList.toggle("hide",!!live()||st!=="blank");
   paint();
   $("prev").disabled=S.i===0;
   const nx=$("next");nx.textContent=S.i+1<n?"Sonraki →":"Bitir ✓";
@@ -335,8 +387,9 @@ function ask(){
 }
 function paint(fresh){
   const id=S.ids[S.i],q=QMAP[id],a=S.a[id],st=stat(id);
+  if(live()){$("fb").innerHTML="";document.querySelectorAll("#opts .opt").forEach(x=>{const j=+x.dataset.j,on=!!a&&a.k===j;x.disabled=false;x.classList.remove("ok","no");x.classList.toggle("sel",on);x.setAttribute("aria-pressed",String(on))});return}
   document.querySelectorAll("#opts .opt").forEach(x=>{
-    x.classList.remove("ok","no");const j=+x.dataset.j;x.querySelector(".l").textContent=L[j];
+    x.classList.remove("ok","no","sel");x.removeAttribute("aria-pressed");const j=+x.dataset.j;x.querySelector(".l").textContent=L[j];
     if(st==="blank"){x.disabled=false;return}
     x.disabled=true;
     if(x.dataset.t===q[2]){x.classList.add("ok");x.querySelector(".l").textContent="✓"}
@@ -358,27 +411,30 @@ function tipBox(txt){
   return w;
 }
 function pick(j){
-  const id=S.ids[S.i];if(stat(id)!=="blank")return;
-  S.a[id]={k:j,s:0};persist();ask2();
+  const id=S.ids[S.i];
+  if(live()){const a=S.a[id];if(a&&a.k===j)delete S.a[id];else S.a[id]={k:j,s:0};persist();drawTop();paint();return}
+  if(stat(id)!=="blank")return;
+  S.a[id]={k:j,s:0};wkMark(id,stat(id)==="ok");persist();ask2();
 }
-function ask2(){const n=S.ids.length,c=counts();$("score").textContent="✓ "+c.ok+"  ✗ "+c.no;$("barI").style.width=((c.ok+c.no+c.seen)/n*100)+"%";$("revBtn").classList.add("hide");paint(true)}
-$("revBtn").onclick=()=>{const id=S.ids[S.i];if(stat(id)!=="blank")return;S.a[id]={k:null,s:1};persist();ask2()};
+function ask2(){drawTop();$("revBtn").classList.add("hide");paint(true)}
+$("revBtn").onclick=()=>{const id=S.ids[S.i];if(live()||stat(id)!=="blank")return;S.a[id]={k:null,s:1};wkMark(id,false);persist();ask2()};
 $("prev").onclick=()=>{if(S.i>0){S.i--;ask()}};
 $("next").onclick=()=>{if(S.i+1<S.ids.length){S.i++;ask()}else confirmFinish()};
 function confirmFinish(){
-  const c=counts();
-  if(c.blank)confirmBox("Cevaplamadığın "+c.blank+" soru var. Yine de bitirilsin mi?","Evet, bitir",finish);
+  const bl=S.ids.filter(id=>dstat(id)==="blank").length;
+  if(bl)confirmBox("Cevaplamadığın "+bl+" soru var. Yine de bitirilsin mi?","Evet, bitir",finish);
+  else if(live())confirmBox("Sınavı bitirip sonuçları görmek istiyor musun?","Evet, bitir",finish);
   else finish();
 }
 $("quit").onclick=confirmFinish;
-$("pause").onclick=()=>{persist();resetTheme();home()};
+$("pause").onclick=()=>{stopTimer();persist();resetTheme();home()};
 $("qx").onclick=()=>$("pause").click();
-const STN={ok:"doğru",no:"yanlış",seen:"cevabı görüldü",blank:"boş"};
+const STN={ok:"doğru",no:"yanlış",seen:"cevabı görüldü",blank:"boş",ans:"cevaplandı"};
 $("qnum").onclick=()=>{
   const g=$("qgrid");if(!g.classList.contains("hide")){g.classList.add("hide");$("qnum").setAttribute("aria-expanded","false");return}
-  g.innerHTML="";S.ids.forEach((id,i)=>{const b=document.createElement("button"),st=stat(id);b.className="qn "+st+(i===S.i?" cur":"");b.textContent=i+1;b.setAttribute("aria-label","Soru "+(i+1)+", "+STN[st]);if(i===S.i)b.setAttribute("aria-current","true");b.onclick=()=>{S.i=i;ask()};g.append(b)});
+  g.innerHTML="";S.ids.forEach((id,i)=>{const b=document.createElement("button"),st=dstat(id);b.className="qn "+st+(i===S.i?" cur":"");b.textContent=i+1;b.setAttribute("aria-label","Soru "+(i+1)+", "+STN[st]);if(i===S.i)b.setAttribute("aria-current","true");b.onclick=()=>{S.i=i;ask()};g.append(b)});
   $("qnum").setAttribute("aria-expanded","true");
-  const lg=document.createElement("div");lg.className="qleg";lg.innerHTML='<span><i class="ok"></i>Doğru</span><span><i class="no"></i>Yanlış</span><span><i class="seen"></i>Cevabı görüldü</span><span><i></i>Boş</span>';g.append(lg);
+  const lg=document.createElement("div");lg.className="qleg";lg.innerHTML=live()?'<span><i class="ans"></i>Cevaplandı</span><span><i></i>Boş</span>':'<span><i class="ok"></i>Doğru</span><span><i class="no"></i>Yanlış</span><span><i class="seen"></i>Cevabı görüldü</span><span><i></i>Boş</span>';g.append(lg);
   g.classList.remove("hide");
 };
 document.addEventListener("keydown",e=>{
@@ -391,7 +447,16 @@ document.addEventListener("keydown",e=>{
   else{const n=K.length===1?Math.max("12345".indexOf(K),L.indexOf(K)):-1;const b=document.querySelectorAll("#opts .opt")[n];if(n>=0&&b&&!b.disabled)b.click()}
 });
 function finish(){
+  stopTimer();const wasEx=!!S.ex;if(!S.wx)S.wx={a:0,r:0};
+  if(wasEx)S.ids.forEach(id=>{const a=S.a[id];if(a&&a.k!=null)wkMark(id,stat(id)==="ok")});
   const c=counts(),tot=S.ids.length,done=c.ok+c.no,pct=tot?Math.round(c.ok/tot*100):0;
+  $("rTitle").textContent=wasEx?(S.timeUp?"⏰ Süre doldu":"Sınav bitti"):"Deneme bitti";
+  const notes=[];
+  if(wasEx)notes.push("⏱ Kullanılan süre: "+mmss(S.dur-Math.max(0,S.left))+" / "+mmss(S.dur));
+  if(S.wx.p)notes.push("🔁 "+S.wx.p+" zayıf soru yarı yolda: başka bir gün bir kez daha doğru yaparsan havuzdan çıkar");
+  if(S.wx.a||S.wx.r)notes.push("🔁 Zayıf havuzu: "+(S.wx.a?"+"+S.wx.a+" eklendi":"")+(S.wx.a&&S.wx.r?" · ":"")+(S.wx.r?S.wx.r+" soru havuzdan çıktı 🎉":""));
+  if(S.pk&&(done+c.seen)>=Math.min(5,tot)){pstore[S.pk]="Tamamlandı";psave();notes.push("📅 Plan görevi tamamlandı ✓")}
+  const rn=$("rNotes");rn.innerHTML="";notes.forEach(t=>{const d=document.createElement("div");d.textContent=t;rn.append(d)});
   $("rScore").textContent=c.ok+" doğru / "+tot+" soru";
   $("rInfo").textContent=course.name+" · "+c.no+" yanlış"+(c.seen?" · "+c.seen+" cevabı görüldü":"")+(c.blank?" · "+c.blank+" boş":"");
   $("rMsg").textContent=pct>=85?"Mükemmel, sınava hazırsın! 🏆":pct>=65?"İyi gidiyorsun, yanlışlarına bir tur daha bak.":pct>=45?"Fena değil, tüyoları okuyup tekrar dene.":"Sorun değil, yanlışlarını tekrar çözerek hızla toparlarsın.";
@@ -447,7 +512,7 @@ function search(){
     const ok=document.createElement("div");ok.textContent="✅ "+r.q[2];
     const tp=document.createElement("div");tp.style.cssText="color:var(--mu);margin-top:4px";tp.textContent="💡 "+r.q[4];
     const go=document.createElement("button");go.className="chip";go.style.marginTop="8px";go.textContent="Bu dersin "+NAMES[r.src]+" kaynağını aç →";
-    go.onclick=()=>{setup(r.k);unitOn={5:1,6:1,7:1,8:1};srcOn={qs:false,ek:false,al:false,bz:false};srcOn[r.src]=true;drawSrc()};
+    go.onclick=()=>{setup(r.k);unitOn={5:1,6:1,7:1,8:1};srcOn=Object.assign({},SRC0);srcOn[r.src]=true;drawSrc()};
     an.append(ok,tp,go);st.onclick=()=>an.classList.toggle("hide");d.append(tg,st,an);box.append(d);
   });
 }
@@ -469,18 +534,37 @@ function planSummary(){const all=pitems(),t=all.filter(x=>isTask(x.r));
   return{days:pday(FINAL),tasks:t,done:t.filter(pdone).length,late:t.filter(x=>x.n<0&&!pdone(x)).length,today:t.filter(x=>x.n===0&&!pdone(x)).length}}
 function planBadge(){const s=planSummary(),b=$("planBtn");b.textContent="📅 Çalışma Planı";const sm=document.createElement("small");
   sm.textContent=(s.days>0?"Finale "+s.days+" gün":s.days===0?"Final bugün 🍀":"Final geçti")+(s.today?" · Bugün "+s.today+" görev":"")+(s.late?" · ⚠️ "+s.late+" geciken":"");b.append(sm)}
+const CID={"Veri Yapıları":"vy","Programlama II":"p2","Web Arayüz Programlama":"wa","Mobil Uygulama Geliştirme":"ma"};
+function startSrc(k,src,u,exam,key){
+  course=k;theme(k);srcOn=Object.assign({},SRC0,src);unitOn=u?{5:0,6:0,7:0,8:0,[u]:1}:{5:1,6:1,7:1,8:1};
+  const p=shuffle(pool()).slice(0,20);if(!p.length){setup(k);return}
+  begin(p,{exam,pk:key});
+}
+function planAct(x){
+  const r=x.r,d=r[4],k=COURSES.find(c=>c.id===CID[r[2]]),u=+((r[3].match(/^Ünite (\d)$/)||[])[1]||0);
+  if(k){
+    if(u&&/Ünite çalış/.test(d)){const has=(k.al||[]).some(q=>qUnit(q)===u);return{t:has?"Ünite "+u+" alıştırmalarını başlat":"Çıkmış soruları başlat",go:()=>startSrc(k,has?{al:true}:{qs:true},has?u:0,false,x.k)}}
+    if(/Çıkmış/.test(d))return{t:"Çıkmış soruları başlat",go:()=>startSrc(k,{qs:true},0,false,x.k)};
+    if(/deneme sınavı/i.test(d))return{t:"ekampüs denemesini sınav modunda başlat",go:()=>confirmBox(k.name+": ekampüs sorularından 20 soruluk süreli sınav (30 dk) başlasın mı?","Başlat",()=>startSrc(k,{ek:true},0,true,x.k))};
+    if(/ara sınav/i.test(d))return{t:"Çıkmış soruları başlat",go:()=>startSrc(k,{qs:true},0,false,x.k)};
+    return null}
+  if(/tekrar|Yanlış|Zayıf|deneme/i.test(d))return{t:"Zayıf sorularıma git",go:()=>{home();const w=$("wkBox");if(w.firstChild)w.scrollIntoView({block:"center"})}};
+  return null;
+}
 function prow(x){
   const r=x.r,task=isTask(r),dn=task&&pdone(x),prog=task&&!dn&&pstore[x.k]==="Devam ediyor";
-  const row=document.createElement(task?"button":"div");
+  const row=document.createElement("div"),pt=document.createElement(task?"button":"div");pt.className="pt";
   row.className="pr2"+(r[6]?" exam":!task?" rest":dn?" done":prog?" prog":"")+(task&&!dn&&x.n<0?" late":"")+(x.n===0?" today":"");
   const ck=document.createElement("span");ck.className="ck";ck.setAttribute("aria-hidden","true");ck.textContent=r[6]?"🎯":!task?"😌":dn?"✓":prog?"◐":"";
   const t=document.createElement("div");t.className="t";const tb=document.createElement("b");
   tb.textContent=(PIC[r[2]]||"📘")+" "+r[2]+(r[3]&&r[3]!=="—"?" · "+r[3]:"");const ts=document.createElement("span");ts.textContent=r[4]+(r[5]?" · "+r[5]+" dk":"");t.append(tb,ts);
   const w=document.createElement("div");w.className="w";const wb=document.createElement("b");wb.textContent=prel(x.n);
   w.append(wb,document.createTextNode(new Date(r[0]+"T00:00:00").toLocaleDateString("tr-TR",{day:"numeric",month:"short",weekday:"short"})));
-  row.append(ck,t,w);
-  if(task){row.setAttribute("aria-pressed",String(dn));row.setAttribute("aria-label",tb.textContent+", "+r[4]+", "+prel(x.n)+(dn?", tamamlandı":", tamamlanmadı"));
-    row.onclick=()=>{if(dn)delete pstore[x.k];else pstore[x.k]="Tamamlandı";psave();planDraw()}}
+  pt.append(ck,t,w);row.append(pt);
+  if(task){pt.setAttribute("aria-pressed",String(dn));pt.setAttribute("aria-label",tb.textContent+", "+r[4]+", "+prel(x.n)+(dn?", tamamlandı":", tamamlanmadı"));
+    pt.onclick=()=>{if(dn)delete pstore[x.k];else pstore[x.k]="Tamamlandı";psave();planDraw()};
+    const ac=!dn&&planAct(x);
+    if(ac){const g=document.createElement("button");g.className="pgo";g.textContent="▶";g.title=ac.t;g.setAttribute("aria-label",ac.t);g.onclick=ac.go;row.append(g)}}
   return row}
 function planDraw(){
   const s=planSummary(),L=$("plList");L.innerHTML="";
@@ -518,8 +602,24 @@ function renderResume(){
   const k=COURSES.find(c=>c.id===s.cid);if(!k)return;
   const n=s.ids.filter(id=>QMAP[id]).length;if(!n)return;
   const e=document.createElement("button");e.className="resume";e.textContent="▶ Kaldığın yerden devam et";
-  const sm=document.createElement("small");sm.textContent=k.name+" · Soru "+(Math.min(s.i,n-1)+1)+" / "+n;e.append(sm);
+  const sm=document.createElement("small");sm.textContent=k.name+" · Soru "+(Math.min(s.i,n-1)+1)+" / "+n+(s.ex?" · 📝 Sınav, kalan "+mmss(s.left):"");e.append(sm);
   e.onclick=resume;b.append(e);
+}
+function startWk(k){course=k;theme(k);begin(shuffle(wkDue(k.id)).slice(0,30).map(id=>QMAP[id]))}
+function renderWk(){
+  const b=$("wkBox");b.innerHTML="";
+  const rows=COURSES.map(k=>({k,all:wkAll(k.id).length,due:wkDue(k.id).length})).filter(x=>x.all);
+  if(!rows.length)return;
+  const all=rows.reduce((a,x)=>a+x.all,0),due=rows.reduce((a,x)=>a+x.due,0);
+  const c=document.createElement("div");c.className="card wkc";
+  const h=document.createElement("b");h.textContent="🔁 Zayıf sorularım";
+  const p=document.createElement("small");p.textContent=due?"Bugün tekrar: "+due+" soru · havuzda toplam "+all:"Bugünlük tekrar bitti ✓ · havuzda "+all+" soru, yarın tekrar gelecek";
+  c.append(h,p);
+  if(due){const r=document.createElement("div");r.className="row";
+    rows.filter(x=>x.due).forEach(x=>{const bt=document.createElement("button");bt.className="chip";bt.textContent=(META[x.k.id]||["📘"])[0]+" "+x.k.name+" · "+x.due;bt.setAttribute("aria-label",x.k.name+" için "+x.due+" soruyu tekrar et");bt.onclick=()=>startWk(x.k);r.append(bt)});
+    c.append(r)}
+  const i=document.createElement("small");i.className="wki";i.textContent="Yanlış yaptığın sorular buraya girer; farklı günlerde 2 kez doğru yapınca çıkar.";c.append(i);
+  b.append(c);
 }
 home();
 </script>

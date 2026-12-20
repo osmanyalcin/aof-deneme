@@ -20,7 +20,9 @@ Kullanıcıyla her zaman **Türkçe** konuş.
 
 ## Özellikler
 - Test motoru: önceki/sonraki soru, soru listesi (renk açıklamalı), "👁 Cevabı göster" (doğru sayılmaz), kaydet ve çık, "Kaldığın yerden devam et", sonuçta yanlışlar listesi + tekrar.
-- Ana sayfa arama, 📅 Çalışma Planı (localStorage `aofPlan`). Veri Yapıları Görsel Anlatım bölümü kaldırıldı (Aralık 2026).
+- 🔁 Zayıf sorular havuzu (`store.wk`, qid → `{c ders, s seri, n yanlış sayısı, w son yanlış günü, d son doğru günü}`): yanlış/görülen soru girer, farklı günlerde 2 kez doğru yapılınca çıkar; o gün yanlış yapılan soru o gün tekrar sorulmaz. Ana sayfa kartı + kaynak seçeneği.
+- 📝 Sınav modu (`S.ex`, `S.left` saniye): soru başına 90 sn, cevaplar sonda, kaydet-çık sayacı durdurur, süre bitince otomatik biter.
+- Ana sayfa arama, 📅 Çalışma Planı (localStorage `aofPlan`): ▶ ile görevin testi açılır (`S.pk`), en az 5 soru cevaplanınca görev otomatik tamamlanır. Veri Yapıları Görsel Anlatım bölümü kaldırıldı (Aralık 2026).
 - İlerleme yalnızca tarayıcıda, localStorage `aof` içinde. Cihazlar arası eşitleme/yedek bölümü kaldırıldı (Aralık 2026).
 - Açık ve koyu tema (CSS değişkenleri, `prefers-color-scheme`).
 
