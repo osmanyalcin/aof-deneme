@@ -24,7 +24,8 @@ Kullanıcıyla her zaman **Türkçe** konuş.
 - 📝 Sınav modu (`S.ex`, `S.left` saniye): soru başına 90 sn, cevaplar sonda, kaydet-çık sayacı durdurur, süre bitince otomatik biter.
 - Ana sayfa arama, 📅 Çalışma Planı (localStorage `aofPlan`): ▶ ile görevin testi açılır (`S.pk`), en az 5 soru cevaplanınca görev otomatik tamamlanır. Veri Yapıları Görsel Anlatım bölümü kaldırıldı (Aralık 2026).
 - İlerleme yalnızca tarayıcıda, localStorage `aof` içinde. Cihazlar arası eşitleme/yedek bölümü kaldırıldı (Aralık 2026).
-- Açık ve koyu tema (CSS değişkenleri, `prefers-color-scheme`).
+- Açık ve koyu tema (CSS değişkenleri, `prefers-color-scheme`). Ders rengi `META`da iki değerdir (açık tema, koyu tema); `theme()` bunları `--cl`/`--cd` olarak verir. Yazı/çerçeve `--ac`, beyaz yazılı düğme zemini `--b1`/`--b2`.
+- Soru görseline dokununca büyür (`#zoom`). `[Ü5]` öneki ekranda gizlenir, ünite etikette yazar.
 
 ## Kurallar
 - Cevaplar resmi anahtarla eşleşmeli. Cevabı değiştirmeden önce kullanıcıya sor; bilinen anahtar tuhaflıkları tüyoda açıkça yazıyor (ör. HTML = "Zengin Metin İşaretleme Dili" şıkkı, baloncuk 1000 eleman → 100.000).
