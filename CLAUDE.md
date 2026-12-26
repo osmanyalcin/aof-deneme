@@ -20,10 +20,15 @@ Kullanıcıyla her zaman **Türkçe** konuş.
 
 ## Özellikler
 - Test motoru: önceki/sonraki soru, soru listesi (renk açıklamalı), "👁 Cevabı göster" (doğru sayılmaz), kaydet ve çık, "Kaldığın yerden devam et", sonuçta yanlışlar listesi + tekrar.
-- 🔁 Zayıf sorular havuzu (`store.wk`, qid → `{c ders, s seri, n yanlış sayısı, w son yanlış günü, d son doğru günü}`): yanlış/görülen soru girer, farklı günlerde 2 kez doğru yapılınca çıkar; o gün yanlış yapılan soru o gün tekrar sorulmaz. Ana sayfa kartı + kaynak seçeneği.
-- 📝 Sınav modu (`S.ex`, `S.left` saniye): soru başına 90 sn, cevaplar sonda, kaydet-çık sayacı durdurur, süre bitince otomatik biter.
-- Ana sayfa arama, 📅 Çalışma Planı (localStorage `aofPlan`): ▶ ile görevin testi açılır (`S.pk`), en az 5 soru cevaplanınca görev otomatik tamamlanır. Veri Yapıları Görsel Anlatım bölümü kaldırıldı (Aralık 2026).
-- İlerleme yalnızca tarayıcıda, localStorage `aof` içinde. Cihazlar arası eşitleme/yedek bölümü kaldırıldı (Aralık 2026).
+- 🔁 Aralıklı tekrar (`store.wk`, qid → `{c ders, s seri, n yanlış sayısı, w son yanlış günü, d son doğru günü}`): yanlış/görülen soru girer; 1, 3 ve 7 gün sonra sorulur (`STEP`, `wkNext`), üçünde de doğruysa `store.ln`ye (öğrenildi) geçer. Final gününden sonraya sarkmaz.
+- 📝 Sınav modu (`S.ex`, `S.left` saniye): soru başına 60/90/120 sn seçilir, süre gerçek saatle sayılır, cevaplar sonda, kaydet-çık sayacı durdurur, süre bitince otomatik biter.
+- Alt menü: Ana sayfa / Plan / İstatistik (`#nav`, testte gizli). 📅 Çalışma Planı (localStorage `aofPlan`): ▶ ile görevin testi açılır (`S.pk`), en az 5 soru cevaplanınca görev otomatik tamamlanır; "Tüm dersler" görevleri tekrar sorularını açar. Veri Yapıları Görsel Anlatım bölümü kaldırıldı (Aralık 2026).
+- Ana pano: günlük hedef (`store.goal`), "Bugün ne yapmalısın?" (`acts()`), eksik konular, ders kartları (`cstat`), genel durum, arama.
+- Konular (`TOPICS`, `topicOf`) soru metninden otomatik çıkarılır, veride tutulmaz; eşleşmeyen soru "Genel" olur.
+- Ölçüm kayıtları (hepsi `aof` içinde): `q[qid]=[doğru,yanlış,son gün,son sonuç]`, `log[gün]={n,o,t sn,c:{ders:[n,o,t]}}`, `hist` (biten testler; `k`: ex sınav, ln öğrenme, rv tekrar), `fl` işaretli sorular, `since`. Tekrar testleri (`rv`) dersin `n/last/best` değerini değiştirmez.
+- Yeni test, yarım kalan cevaplı testin üzerine yazmadan önce sorar (`begin`).
+- İlerleme yalnızca tarayıcıda, localStorage `aof` içinde. Kayıt bozulursa günün ilk açılışındaki yedeğe döner (`loadKey`: `aofYedek`, `aofEski`, `aofBozuk`; plan için `aofPlan…`). Cihazlar arası eşitleme/yedek bölümü kaldırıldı (Aralık 2026).
+- Soru kökü, doğru cevap, kod veya görsel değişirse `qid` değişir ve o sorunun kayıtlı ilerlemesi kopar.
 - Açık ve koyu tema (CSS değişkenleri, `prefers-color-scheme`). Ders rengi `META`da iki değerdir (açık tema, koyu tema); `theme()` bunları `--cl`/`--cd` olarak verir. Yazı/çerçeve `--ac`, beyaz yazılı düğme zemini `--b1`/`--b2`.
 - Soru görseline dokununca büyür (`#zoom`). `[Ü5]` öneki ekranda gizlenir, ünite etikette yazar.
 
