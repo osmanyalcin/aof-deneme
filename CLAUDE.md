@@ -13,12 +13,13 @@ Kullanıcıyla her zaman **Türkçe** konuş.
 `index.html` içinde tek satır: `const COURSES=[...];`
 - Ders: `{id, name, note, qs, ek, al, bz}`
   - `qs` çıkmış sorular · `ek` ekampüs denemeleri · `al` alıştırmalar (Ünite 5–8, soru kökü `[Ü5]`..`[Ü8]` ile başlar) · `bz` boş (kaldırıldı)
-- Soru: `[kök, kod|null, doğru_cevap, [4 yanlış şık], tüyo, görsel|null]`
+- Soru: `[kök, kod|null, doğru_cevap, [4 yanlış şık], tüyo, görsel|null, [anahtar kelimeler]?]`
   - Şıklar çalışma anında karıştırılır → tüyolarda "A şıkkı" gibi harf referansı YAZMA.
   - Tüyo biçimi: `Neden doğru açıklaması\n🧠 Kısa ezber cümlesi` (arayüz "💡 Neden doğru?" ve mor "🧠 Akılda kalsın" kutusu olarak gösterir).
 - Düzenlerken JSON'u Python ile oku/yaz: `re.search(r'const COURSES=(\[.*?\]);\n', t, re.S)` → `json.loads` → değiştir → `json.dumps(C, ensure_ascii=False)`.
 
 ## Özellikler
+- Vurgu (`markStem`): soru yönü kelimeleri (`NEG`: değildir, yanlıştır, yer almaz…) her zaman altı çizili/turuncu; anahtar kelimeler (soru dizisinin 7. ögesi, `q[6]`, kökte birebir geçen en fazla 2 ifade, `qid`yi etkilemez) yalnızca cevaptan sonra fosforlu. Sınav modunda bitene kadar anahtar kelime gösterilmez. `keyLine` "🔑 anahtar → cevap" satırı olumsuz, I/II/III cevaplı ve uzun cevaplı sorularda çıkmaz.
 - Test motoru: önceki/sonraki soru, soru listesi (renk açıklamalı), "👁 Cevabı göster" (doğru sayılmaz), kaydet ve çık, "Kaldığın yerden devam et", sonuçta yanlışlar listesi + tekrar.
 - 🔁 Aralıklı tekrar (`store.wk`, qid → `{c ders, s seri, n yanlış sayısı, w son yanlış günü, d son doğru günü}`): yanlış/görülen soru girer; 1, 3 ve 7 gün sonra sorulur (`STEP`, `wkNext`), üçünde de doğruysa `store.ln`ye (öğrenildi) geçer. Final gününden sonraya sarkmaz.
 - 📝 Sınav modu (`S.ex`, `S.left` saniye): soru başına 60/90/120 sn seçilir, süre gerçek saatle sayılır, cevaplar sonda, kaydet-çık sayacı durdurur, süre bitince otomatik biter.
